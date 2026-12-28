@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Routines{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{% block main %}
+<div class="page-head"><div><h1>Routines</h1><p class="lede">Things the assistant does on a schedule or when something happens. A routine that only reads runs by itself; one that changes something asks for your approval every time. A run more than 3 hours late is marked missed. New routines start switched off.</p></div>
+<button class="btn btn-primary" type="button" id="new-routine">{{ icon('plus') }}<span>New routine</span></button></div>
+<form class="card routine-form" id="routine-form" hidden aria-labelledby="rf-h" novalidate>
+  <h2 id="rf-h">New routine</h2>
+  <p id="rf-error" class="error" role="alert" hidden></p>
+  <div class="field"><label for="rf-name">Name</label><input id="rf-name" type="text" maxlength="80" required></div>
+  <fieldset class="field"><legend>When</legend>
+    <div class="choices" role="radiogroup" aria-label="Trigger type">
+      <label class="chip"><input type="radio" name="rf-kind" value="clock" checked><span>At a time of day</span></label>
+      <label class="chip"><input type="radio" name="rf-kind" value="interval"><span>Every few minutes</span></label>
+      <label class="chip"><input type="radio" name="rf-kind" value="event"><span>When something happens</span></label>
+    </div>
+    <div id="rf-clock" class="two-col"><div class="field"><label for="rf-at">Time</label><input id="rf-at" type="time" value="08:00"></div>
+      <fieldset class="field"><legend>Days (none ticked means every day)</legend><div class="choices" id="rf-days"></div></fieldset></div>
+    <div id="rf-interval" class="field" hidden><label for="rf-every">Repeat every (15 to 1440 minutes)</label><input id="rf-every" type="number" min="15" max="1440" value="60"></div>
+    <div id="rf-event" class="two-col" hidden><div class="field"><label for="rf-ev">Event</label><select id="rf-ev"></select></div><div class="field" id="rf-evtool-wrap" hidden><label for="rf-evtool">Only for this tool (optional)</label><select id="rf-evtool"></select></div></div>
+  </fieldset>
+  <fieldset class="field"><legend>Do</legend>
+    <div class="field"><label for="rf-tool">Action</label><select id="rf-tool"></select><p class="muted small" id="rf-tool-desc"></p></div>
+    <div id="rf-args" class="two-col"></div>
+    <label class="check"><input type="checkbox" id="rf-notify"> Also send a desktop notification with the result</label>
+  </fieldset>
+  <div id="rf-dry" class="card dry" hidden aria-live="polite"></div>
+  <div class="actions-row"><button class="btn" type="button" id="rf-dryrun">{{ icon('eye') }}<span>Dry run</span></button><button class="btn btn-primary" type="submit">Save (switched off)</button><button class="btn btn-quiet" type="button" id="rf-cancel">Cancel</button></div>
+</form>
+<div id="routines" class="stack" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/routines.js"></script>{% endblock %}

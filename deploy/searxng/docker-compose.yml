@@ -1,0 +1,44 @@
+# Jarvis's own SearXNG (web search for the assistant). Loopback only, one container, no volumes.
+# Started by the Jarvis Console (`pa console up searxng`), always as
+#   docker compose -p jarvis-searxng -f deploy/searxng/docker-compose.yml up -d --wait
+# with SEARXNG_SECRET in the environment of that command (read from a 0600 file outside git; see README.md).
+# Never shares a network, volume or port with Project Wellbeing's SearXNG (project-wellbeing-searxng-1 on 8888).
+name: jarvis-searxng
+
+services:
+  searxng:
+    # Official image (docs.searxng.org/admin/installation-docker.html). Pinned by digest: release 2026.10.17-1c10abe2d
+    # (the image's __SEARXNG_VERSION). Override with JARVIS_SEARXNG_IMAGE=docker.io/searxng/searxng:<tag> to update.
+    image: ${JARVIS_SEARXNG_IMAGE:-docker.io/searxng/searxng@sha256:8bdd9aa136b2dc3b9332cf24714fa34a375b8a1949a1201ec900c24d7378596e}
+    user: "977:977"               # the image's own `searxng` user; the image has no USER line and would run as root
+    read_only: true               # writable: only the tmpfs mounts below
+    tmpfs:
+      - "/tmp:size=16m,mode=1777,noexec,nosuid,nodev"
+      - "/etc/searxng:size=1m,uid=977,gid=977,mode=0755,noexec,nosuid,nodev"
+      - "/var/cache/searxng:size=32m,uid=977,gid=977,mode=0755,noexec,nosuid,nodev"
+    volumes:
+      - type: bind
+        source: ./settings.yml
+        target: /etc/searxng/settings.yml
+        read_only: true
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?SEARXNG_SECRET must be set by the launcher (see README.md)}
+      SEARXNG_BASE_URL: http://127.0.0.1:${JARVIS_SEARXNG_PORT:-28888}/
+      FORCE_OWNERSHIP: "false"    # the entrypoint must not chown anything (it is not root here)
+    ports:
+      - "127.0.0.1:${JARVIS_SEARXNG_PORT:-28888}:8080"   # loopback only; never 0.0.0.0
+    privileged: false
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    pids_limit: 128
+    cpus: 1                       # a laptop overheats: one core at most
+    mem_limit: 512m
+    restart: unless-stopped       # always on in the background, back after a reboot; `pa console down` removes it
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 20s
+    logging: {driver: json-file, options: {max-size: "2m", max-file: "2"}}

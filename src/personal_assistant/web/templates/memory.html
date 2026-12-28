@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Memory{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{% block main %}
+<h1>Memory</h1>
+<p class="muted">Facts and preferences the assistant remembers. You decide what stays, what is pinned and what the model may see.</p>
+<section class="card" id="suggestions" aria-labelledby="sug-h" hidden><h2 id="sug-h">Suggested by the assistant</h2><p class="muted small">Things you said that may be worth remembering. Nothing is saved until you accept.</p><ul class="suggest-list" id="suggest-list"></ul></section>
+{% if error and not error_field.startswith('text-') %}<p class="error" role="alert" id="err-text">{{ error }}</p>{% endif %}
+<form class="card row-form" method="post" action="/memory">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <div class="field grow"><label for="new-text">Remember something</label>
+    <input id="new-text" name="text" type="text" maxlength="500" required{% if error_field == 'text' %} aria-invalid="true" aria-describedby="err-text"{% endif %}></div>
+  <div class="field"><label for="new-kind">Type</label><select id="new-kind" name="kind"><option value="fact">Fact</option><option value="preference">Preference</option></select></div>
+  <button class="btn btn-primary" type="submit">{{ icon('plus') }}<span>Add</span></button>
+</form>
+{% if items %}
+<ul class="stack">
+{% for m in items %}
+  <li class="card memory">
+    <form method="post" action="/memory/{{ m.id }}" class="memory-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <div class="field"><label for="m-{{ m.id }}">{{ m.kind | capitalize }} <span class="muted small">(by {{ m.origin }}, {{ m.updated_utc | ago }})</span></label>
+        <input id="m-{{ m.id }}" name="text" type="text" maxlength="500" value="{{ m.text }}" required></div>
+      {% if error and error_field == 'text-' ~ m.id %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <div class="actions-row">
+        <label class="check"><input type="checkbox" name="pinned"{% if m.pinned %} checked{% endif %}> Pinned</label>
+        <label class="check"><input type="checkbox" name="share_with_llm"{% if m.share_with_llm %} checked{% endif %}> Share with the model</label>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn btn-quiet" href="/memory/{{ m.id }}/delete">Delete</a>
+      </div>
+    </form>
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<div class="card empty-card"><p>Nothing remembered yet.</p></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/memory.js"></script>{% endblock %}

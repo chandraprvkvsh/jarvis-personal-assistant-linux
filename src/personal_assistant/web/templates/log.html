@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Log{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{% block main %}
+<div class="page-head"><div><h1>Log</h1><p class="lede">What you logged, newest day first. Undo removes everything that was saved together, and its copies in the other apps where they allow it. To log or correct something, say it in chat.</p></div>
+<div class="field"><label for="log-days">Show</label><select id="log-days"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last year</option></select></div></div>
+<p id="log-note" class="muted" role="status"></p>
+<div id="log" class="stack"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/log.js"></script>{% endblock %}

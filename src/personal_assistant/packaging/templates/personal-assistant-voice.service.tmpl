@@ -1,0 +1,27 @@
+[Unit]
+Description=Personal assistant native voice (microphone and speakers, no browser tab)
+After=personal-assistant.service pipewire.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=${exec_start} voice
+Restart=on-failure
+RestartSec=3
+Nice=0
+# Audio needs timely scheduling, so no Nice; the quota caps the always-on VAD instead.
+CPUQuota=50%
+MemoryMax=500M
+NoNewPrivileges=yes
+LimitCORE=0
+PrivateTmp=yes
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+Environment=ORT_NUM_THREADS=1
+Environment=HF_HUB_DISABLE_TELEMETRY=1
+${environment}
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,14 @@
+{
+ "db": true,
+ "disk": {
+  "freeMb": 259776,
+  "level": "ok"
+ },
+ "embeddingModel": "",
+ "migrations": 9,
+ "model": "fake-model",
+ "openaiConfigured": true,
+ "pgvector": true,
+ "status": "ok",
+ "version": "0.1.0"
+}

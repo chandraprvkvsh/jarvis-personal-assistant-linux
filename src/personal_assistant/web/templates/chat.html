@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Chat{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/chat.css">{% endblock %}
+{% block main %}
+<div class="chat" id="chat" data-ws-path="/ws/chat" data-side="open">
+  <aside class="chat-side card" id="chat-side" aria-label="Conversations">
+    <div class="side-head"><h2>Chats</h2><button class="btn btn-sm" type="button" id="new-chat">{{ icon('plus') }}<span>New</span></button></div>
+    <div class="convo-search">{{ icon('search') }}<label class="sr-only" for="convo-q">Search conversations</label><input type="search" id="convo-q" placeholder="Search chats" autocomplete="off"></div>
+    <ul class="convos" id="convos" aria-label="Conversation list"><li class="muted small">Conversation history appears here.</li></ul>
+  </aside>
+  <section class="chat-main card" aria-label="Conversation">
+    <div class="chat-head">
+      <div class="grow">
+        <button class="btn btn-quiet btn-icon btn-sm" type="button" id="chats-toggle" aria-controls="chat-side" aria-expanded="true" aria-label="Hide conversation list" title="Conversations">{{ icon('sidebar') }}</button>
+        <h1 id="convo-title">New chat</h1>
+      </div>
+      <span id="conn" class="badge badge-quiet" role="status">Connecting</span>
+    </div>
+    <div class="log-wrap">
+      <div id="log" class="log" role="log" aria-live="off" aria-label="Messages" tabindex="0"></div>
+      <button class="btn btn-sm jump" type="button" id="jump" hidden>{{ icon('arrow-down') }}<span>Latest</span></button>
+    </div>
+    <p id="thinking" class="thinking" hidden></p>
+    <div id="chips" class="chips" aria-label="Quick actions"></div>
+    <div class="composer-wrap">
+      <div id="slash" class="slash" hidden><div class="pop"><ul id="slash-list" role="listbox" aria-label="Slash commands"></ul></div></div>
+      <div id="edit-banner" class="edit-banner" hidden>{{ icon('edit') }}<span class="grow">Editing your last message. Sending replaces it and the reply below it on this page (the earlier version stays in history).</span><button class="btn btn-quiet btn-sm" type="button" id="edit-cancel">Cancel</button></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <label class="sr-only" for="msg">Message</label>
+        <textarea id="msg" name="msg" rows="2" maxlength="4000" placeholder="Message the assistant, or type / for commands" required></textarea>
+        <div class="composer-buttons">
+          <button class="btn btn-icon mic-live" type="button" id="mic" aria-pressed="false" hidden title="Hold to talk">{{ icon('mic') }}<span class="sr-only">Hold to talk</span></button>
+          <button class="btn btn-danger" type="button" id="stop" hidden>{{ icon('stop') }}<span>Stop</span></button>
+          <button class="btn btn-primary" type="submit" id="send">{{ icon('send') }}<span>Send</span></button>
+        </div>
+      </form>
+      <div class="hint-row"><span><kbd>Enter</kbd> send</span><span><kbd>Shift</kbd> <kbd>Enter</kbd> new line</span><span><kbd>/</kbd> commands</span><span><kbd>Up</kbd> edit last</span><span id="mic-note" role="status" hidden></span></div>
+    </div>
+  </section>
+</div>
+<div id="sr-live" class="sr-only" role="status" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/chat.js"></script>{% endblock %}

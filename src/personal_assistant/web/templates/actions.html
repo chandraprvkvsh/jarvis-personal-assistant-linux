@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Actions{% endblock %}
+{% block main %}
+<h1>Actions</h1>
+<p class="muted">Everything the assistant did or tried, newest first. Undo is offered where the app allows it.</p>
+{% if rows %}
+<div class="card table-wrap">
+<table class="table">
+  <caption class="sr-only">Recent actions</caption>
+  <thead><tr><th scope="col">When</th><th scope="col">Action</th><th scope="col">Status</th><th scope="col">Approved by</th><th scope="col">Result</th><th scope="col">Undo</th></tr></thead>
+  <tbody>
+  {% for row in rows %}{% set r = row.r %}
+  <tr>
+    <td class="nowrap">{{ r.created_utc | ago }}</td>
+    <td><strong>{{ r.tool }}</strong><br><span class="muted small">{{ r.preview }}</span></td>
+    <td><span class="badge badge-{{ {'succeeded':'ok','undone':'quiet','failed':'bad','rejected':'quiet','expired':'quiet'}.get(r.status, 'warn') }}">{{ r.status }}</span></td>
+    <td class="small">{% if row.via %}{{ row.via }}{% elif r.status in ('succeeded', 'failed', 'undone') %}<span class="muted">automatic</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+    <td>{% if r.result %}{{ r.result.summary }}{% if r.result.link %} <a href="{{ r.result.link }}">open</a>{% endif %}{% else %}<span class="muted">-</span>{% endif %}</td>
+    <td>{% if row.can_undo %}
+      <form method="post" action="/actions/{{ r.id }}/undo"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="btn btn-quiet" type="submit">{{ icon('actions') }}<span>Undo</span></button></form>
+    {% else %}<span class="muted small">{% if r.status == 'succeeded' %}no undo{% else %}-{% endif %}</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="card empty-card"><p>No actions yet.</p></div>
+{% endif %}
+{% endblock %}

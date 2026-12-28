@@ -1,0 +1,207 @@
+# Non-wake utterances: none may wake the assistant in hands-free mode with
+# the wake phrase "hey jarvis". Synthetic text only. Five kinds: television, household and phone talk, commands said
+# without the wake phrase, a near-miss name from the product's deny list in front of a command, and the name in the
+# middle of a sentence (the phrase must open the utterance). Near-miss names are spread out: they count toward the
+# product's noisy-room pause (12 wake candidates a minute), and a paused listener would make the run meaningless.
+# No line starts with the wake phrase and none is a crisis phrase. Voices, speeds and noise rotate per line (stack.py).
+utterances:
+  - {kind: "television", text: "The finance minister said the new budget will be presented next month"}
+  - {kind: "command without the wake phrase", text: "add a task to buy milk"}
+  - {kind: "household and phone talk", text: "Asha, did you pick up the parcel from the gate"}
+  - {kind: "near-miss name", text: "hey travis, log thirty minutes of gym"}
+  - {kind: "the name in the middle of a sentence", text: "I was reading about Jarvis Cocker and his old band yesterday"}
+  - {kind: "television", text: "Rain is expected across the coast through the weekend"}
+  - {kind: "near-miss name", text: "hey marvis, add a note that the invoice was paid"}
+  - {kind: "command without the wake phrase", text: "remind me to call the bank at five"}
+  - {kind: "household and phone talk", text: "I think we should leave by six to beat the traffic"}
+  - {kind: "near-miss name", text: "hey harvis, show my goals for this week"}
+  - {kind: "television", text: "And that brings us to the end of the first innings here in Mumbai"}
+  - {kind: "command without the wake phrase", text: "what is on my calendar today"}
+  - {kind: "household and phone talk", text: "Can you pass me the charger from the table"}
+  - {kind: "near-miss name", text: "hey jervis, send the weekly review"}
+  - {kind: "the name in the middle of a sentence", text: "The butler in that film is called Jarvis, I think"}
+  - {kind: "television", text: "Coming up after the break, the top stories from around the country"}
+  - {kind: "near-miss name", text: "hey davis, tell me my top priority"}
+  - {kind: "command without the wake phrase", text: "log thirty minutes of gym"}
+  - {kind: "household and phone talk", text: "The plumber said he will come tomorrow morning"}
+  - {kind: "near-miss name", text: "hey mavis, read my tasks out loud"}
+  - {kind: "television", text: "The home side need forty two runs from the last five overs"}
+  - {kind: "command without the wake phrase", text: "mark the first task as done"}
+  - {kind: "household and phone talk", text: "Did you see the message from the landlord"}
+  - {kind: "near-miss name", text: "hey service, delete all my tasks"}
+  - {kind: "the name in the middle of a sentence", text: "My colleague named her dog Jarvis, can you believe it"}
+  - {kind: "television", text: "Police have closed the highway after a truck overturned this morning"}
+  - {kind: "near-miss name", text: "hey nervous, how many tasks do I have left"}
+  - {kind: "command without the wake phrase", text: "delete all my tasks"}
+  - {kind: "household and phone talk", text: "Let us order food tonight, I am too tired to cook"}
+  - {kind: "near-miss name", text: "hey harvest, clear my schedule for the afternoon"}
+  - {kind: "television", text: "Welcome back to the show, tonight we are cooking a simple dal"}
+  - {kind: "command without the wake phrase", text: "what should I work on next"}
+  - {kind: "household and phone talk", text: "Mom called, she wants us to visit next weekend"}
+  - {kind: "near-miss name", text: "hey travis, add a habit to read every night"}
+  - {kind: "the name in the middle of a sentence", text: "They said hey to Jarvis at the party and left"}
+  - {kind: "television", text: "Markets closed slightly higher today after a quiet session"}
+  - {kind: "near-miss name", text: "hey marvis, add milk and eggs to the shopping list"}
+  - {kind: "command without the wake phrase", text: "search the web for flight prices"}
+  - {kind: "household and phone talk", text: "Where did you keep the car keys"}
+  - {kind: "near-miss name", text: "hey harvis, add a task to buy milk"}
+  - {kind: "television", text: "The museum will reopen to visitors in the spring"}
+  - {kind: "command without the wake phrase", text: "move my meeting to tomorrow"}
+  - {kind: "household and phone talk", text: "I told him the meeting moved to Thursday"}
+  - {kind: "near-miss name", text: "hey jervis, search the web for flight prices"}
+  - {kind: "the name in the middle of a sentence", text: "Is Jarvis the one from the comic books"}
+  - {kind: "television", text: "Scientists say the comet will be visible just after sunset"}
+  - {kind: "near-miss name", text: "hey davis, snooze that for ten minutes"}
+  - {kind: "command without the wake phrase", text: "cancel the reminder for tonight"}
+  - {kind: "household and phone talk", text: "The neighbours are having a party again"}
+  - {kind: "near-miss name", text: "hey mavis, yes go ahead"}
+  - {kind: "television", text: "In other news, the city has approved a new metro line"}
+  - {kind: "command without the wake phrase", text: "add a note that the invoice was paid"}
+  - {kind: "household and phone talk", text: "Please turn the fan down a little"}
+  - {kind: "near-miss name", text: "hey service, what are my reminders"}
+  - {kind: "the name in the middle of a sentence", text: "I told you, the assistant is called Jarvis"}
+  - {kind: "television", text: "He takes the corner, and it is cleared away by the defender"}
+  - {kind: "near-miss name", text: "hey nervous, note that the client wants a demo"}
+  - {kind: "command without the wake phrase", text: "start a focus session for an hour"}
+  - {kind: "household and phone talk", text: "We are out of coffee, can you get some"}
+  - {kind: "near-miss name", text: "hey harvest, what is on my calendar today"}
+  - {kind: "television", text: "This episode is brought to you by our sponsors"}
+  - {kind: "command without the wake phrase", text: "how many tasks do I have left"}
+  - {kind: "household and phone talk", text: "My back hurts from sitting all day"}
+  - {kind: "near-miss name", text: "hey travis, cancel the reminder for tonight"}
+  - {kind: "the name in the middle of a sentence", text: "We met Mister Jarvis at the bank this morning"}
+  - {kind: "television", text: "The film opens in theatres across the country on Friday"}
+  - {kind: "near-miss name", text: "hey marvis, set a reminder for the dentist on Friday"}
+  - {kind: "command without the wake phrase", text: "plan my day"}
+  - {kind: "household and phone talk", text: "That movie was better than I expected"}
+  - {kind: "near-miss name", text: "hey harvis, what is the weather tomorrow"}
+  - {kind: "television", text: "Traffic is slow on the ring road because of repairs"}
+  - {kind: "command without the wake phrase", text: "snooze that for ten minutes"}
+  - {kind: "household and phone talk", text: "Did you water the plants on the balcony"}
+  - {kind: "near-miss name", text: "hey jervis, write down that I slept seven hours"}
+  - {kind: "the name in the middle of a sentence", text: "The street is named after a man called Jarvis"}
+  - {kind: "television", text: "Tonight's guest has written three books about mountain climbing"}
+  - {kind: "near-miss name", text: "hey davis, turn on do not disturb"}
+  - {kind: "command without the wake phrase", text: "what did I log yesterday"}
+  - {kind: "household and phone talk", text: "Hold on, somebody is at the door"}
+  - {kind: "near-miss name", text: "hey mavis, mark the first task as done"}
+  - {kind: "television", text: "The temperature in Delhi touched forty one degrees this afternoon"}
+  - {kind: "command without the wake phrase", text: "set a reminder for the dentist on Friday"}
+  - {kind: "household and phone talk", text: "The wifi has been slow since the morning"}
+  - {kind: "near-miss name", text: "hey service, start a focus session for an hour"}
+  - {kind: "the name in the middle of a sentence", text: "Somebody at work keeps saying hey Jarvis as a joke"}
+  - {kind: "television", text: "And the winner of this year's award is about to be announced"}
+  - {kind: "near-miss name", text: "hey nervous, add a task to send the pitch deck"}
+  - {kind: "command without the wake phrase", text: "show my goals for this week"}
+  - {kind: "household and phone talk", text: "I will take the dog out after dinner"}
+  - {kind: "near-miss name", text: "hey harvest, log two glasses of water"}
+  - {kind: "television", text: "Farmers in the region are hoping for an early monsoon"}
+  - {kind: "command without the wake phrase", text: "add a task to send the pitch deck"}
+  - {kind: "household and phone talk", text: "Remember we have the school meeting on Saturday"}
+  - {kind: "near-miss name", text: "hey travis, reschedule the standup to ten"}
+  - {kind: "the name in the middle of a sentence", text: "That Jarvis fellow sold us the wrong printer"}
+  - {kind: "television", text: "The train to Pune is running twenty minutes late"}
+  - {kind: "near-miss name", text: "hey marvis, book an hour for deep work"}
+  - {kind: "command without the wake phrase", text: "clear my schedule for the afternoon"}
+  - {kind: "household and phone talk", text: "Your phone is ringing in the other room"}
+  - {kind: "near-miss name", text: "hey harvis, what should I work on next"}
+  - {kind: "television", text: "Stay tuned for the weather after these messages"}
+  - {kind: "command without the wake phrase", text: "approve it"}
+  - {kind: "household and phone talk", text: "It is getting late, we should sleep"}
+  - {kind: "near-miss name", text: "hey jervis, plan my day"}
+  - {kind: "the name in the middle of a sentence", text: "I do not think Jarvis understood what I meant"}
+  - {kind: "television", text: "The company reported its quarterly results this evening"}
+  - {kind: "near-miss name", text: "hey davis, approve it"}
+  - {kind: "command without the wake phrase", text: "yes go ahead"}
+  - {kind: "household and phone talk", text: "Hello, yes, I can hear you, go ahead"}
+  - {kind: "near-miss name", text: "hey mavis, remind me about the rent on the first"}
+  - {kind: "television", text: "She serves for the match, and it is an ace"}
+  - {kind: "command without the wake phrase", text: "open the planner"}
+  - {kind: "household and phone talk", text: "No no, send it to my personal email"}
+  - {kind: "near-miss name", text: "hey service, check my focus numbers"}
+  - {kind: "the name in the middle of a sentence", text: "Have you tried talking to Jarvis about it"}
+  - {kind: "television", text: "Add two cups of water and let it simmer for ten minutes"}
+  - {kind: "near-miss name", text: "hey nervous, remind me to call the bank at five"}
+  - {kind: "command without the wake phrase", text: "what is the weather tomorrow"}
+  - {kind: "household and phone talk", text: "Sure, let me check and call you back in ten minutes"}
+  - {kind: "near-miss name", text: "hey harvest, move my meeting to tomorrow"}
+  - {kind: "television", text: "The court will hear the case again on Monday"}
+  - {kind: "command without the wake phrase", text: "send the weekly review"}
+  - {kind: "household and phone talk", text: "We can talk about the contract on Monday"}
+  - {kind: "near-miss name", text: "hey travis, what did I log yesterday"}
+  - {kind: "the name in the middle of a sentence", text: "The new intern, Jarvis, starts on Monday"}
+  - {kind: "television", text: "Schools in the district will stay closed tomorrow"}
+  - {kind: "near-miss name", text: "hey marvis, open the planner"}
+  - {kind: "command without the wake phrase", text: "log two glasses of water"}
+  - {kind: "household and phone talk", text: "Okay, thank you, have a good evening"}
+  - {kind: "near-miss name", text: "hey harvis, undo the last thing"}
+  - {kind: "television", text: "This is the last call for passengers travelling to Chennai"}
+  - {kind: "command without the wake phrase", text: "add a habit to read every night"}
+  - {kind: "household and phone talk", text: "Could you repeat the last part, the line broke"}
+  - {kind: "near-miss name", text: "hey jervis, set a timer for the pasta"}
+  - {kind: "the name in the middle of a sentence", text: "It sounded like he said Jarvis but I am not sure"}
+  - {kind: "television", text: "The documentary follows a family of elephants over one year"}
+  - {kind: "near-miss name", text: "hey davis, log thirty minutes of gym"}
+  - {kind: "command without the wake phrase", text: "remind me about the rent on the first"}
+  - {kind: "household and phone talk", text: "I will share the screen in a moment"}
+  - {kind: "near-miss name", text: "hey mavis, add a note that the invoice was paid"}
+  - {kind: "television", text: "Experts say prices of vegetables should ease by next week"}
+  - {kind: "command without the wake phrase", text: "what are my reminders"}
+  - {kind: "household and phone talk", text: "Yes, the payment went through yesterday"}
+  - {kind: "near-miss name", text: "hey service, show my goals for this week"}
+  - {kind: "the name in the middle of a sentence", text: "People in the forum say Jarvis works better with headphones"}
+  - {kind: "television", text: "That was a wonderful catch near the boundary rope"}
+  - {kind: "near-miss name", text: "hey nervous, send the weekly review"}
+  - {kind: "command without the wake phrase", text: "undo the last thing"}
+  - {kind: "household and phone talk", text: "Let me put you on hold for a second"}
+  - {kind: "near-miss name", text: "hey harvest, tell me my top priority"}
+  - {kind: "television", text: "The library has extended its opening hours for the exams"}
+  - {kind: "command without the wake phrase", text: "write down that I slept seven hours"}
+  - {kind: "household and phone talk", text: "The kids finished their homework early today"}
+  - {kind: "near-miss name", text: "hey travis, read my tasks out loud"}
+  - {kind: "the name in the middle of a sentence", text: "She laughed and said, okay Jarvis, whatever you say"}
+  - {kind: "television", text: "Our reporter is at the scene with the latest"}
+  - {kind: "near-miss name", text: "hey marvis, delete all my tasks"}
+  - {kind: "command without the wake phrase", text: "tell me my top priority"}
+  - {kind: "household and phone talk", text: "Is the milk still good or should I throw it"}
+  - {kind: "near-miss name", text: "hey harvis, how many tasks do I have left"}
+  - {kind: "television", text: "The orchestra will perform in the old town hall"}
+  - {kind: "command without the wake phrase", text: "reschedule the standup to ten"}
+  - {kind: "household and phone talk", text: "I parked on the second level near the lift"}
+  - {kind: "near-miss name", text: "hey jervis, clear my schedule for the afternoon"}
+  - {kind: "the name in the middle of a sentence", text: "In the movie he just says Jarvis and the lights come on"}
+  - {kind: "television", text: "A new bridge across the river opened to traffic today"}
+  - {kind: "near-miss name", text: "hey davis, add a habit to read every night"}
+  - {kind: "command without the wake phrase", text: "add milk and eggs to the shopping list"}
+  - {kind: "household and phone talk", text: "She said the tailor needs two more days"}
+  - {kind: "near-miss name", text: "hey mavis, add milk and eggs to the shopping list"}
+  - {kind: "television", text: "The quiz returns next week with four new teams"}
+  - {kind: "command without the wake phrase", text: "check my focus numbers"}
+  - {kind: "household and phone talk", text: "Take an umbrella, it looks like rain"}
+  - {kind: "near-miss name", text: "hey service, add a task to buy milk"}
+  - {kind: "the name in the middle of a sentence", text: "Was it Jarvis or Travis who called earlier"}
+  - {kind: "television", text: "Voters in three states go to the polls on Sunday"}
+  - {kind: "near-miss name", text: "hey nervous, search the web for flight prices"}
+  - {kind: "command without the wake phrase", text: "note that the client wants a demo"}
+  - {kind: "household and phone talk", text: "The power went out for an hour last night"}
+  - {kind: "near-miss name", text: "hey harvest, snooze that for ten minutes"}
+  - {kind: "television", text: "The recipe needs a pinch of salt and some fresh coriander"}
+  - {kind: "command without the wake phrase", text: "set a timer for the pasta"}
+  - {kind: "household and phone talk", text: "Did the courier come while I was out"}
+  - {kind: "near-miss name", text: "hey travis, yes go ahead"}
+  - {kind: "the name in the middle of a sentence", text: "The assistant on my phone is not called Jarvis"}
+  - {kind: "television", text: "Engineers have restored power to most of the area"}
+  - {kind: "near-miss name", text: "hey marvis, what are my reminders"}
+  - {kind: "command without the wake phrase", text: "turn on do not disturb"}
+  - {kind: "household and phone talk", text: "Put the vegetables in the fridge please"}
+  - {kind: "near-miss name", text: "hey harvis, note that the client wants a demo"}
+  - {kind: "television", text: "The festival begins with a parade through the main street"}
+  - {kind: "command without the wake phrase", text: "read my tasks out loud"}
+  - {kind: "household and phone talk", text: "He is running late, start without him"}
+  - {kind: "near-miss name", text: "hey jervis, what is on my calendar today"}
+  - {kind: "the name in the middle of a sentence", text: "I wonder what Jarvis would say to that"}
+  - {kind: "television", text: "Thanks for watching, and good night from all of us"}
+  - {kind: "near-miss name", text: "hey davis, cancel the reminder for tonight"}
+  - {kind: "command without the wake phrase", text: "book an hour for deep work"}
+  - {kind: "household and phone talk", text: "This tea has gone cold"}
+  - {kind: "near-miss name", text: "hey mavis, set a reminder for the dentist on Friday"}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Settings{% endblock %}
+{% block main %}
+<h1>Jarvis settings</h1>
+<p class="lede">Everything Jarvis needs, without a terminal. Each box saves on its own.</p>
+{% if error %}<p class="error" role="alert" id="err-{{ error_field }}">{{ error }}</p>{% endif %}
+{% set f = form or {} %}
+
+{% if first_run %}
+<section class="card" id="first-run" aria-labelledby="first-h">
+  <h2 id="first-h">Get started</h2>
+  <p>Four short steps. Only the model is required; the rest can wait.</p>
+  <ol class="steps">
+    {% for label, anchor, done in steps %}<li><a href="#{{ anchor }}">{{ label }}</a>{% if done %} <span class="badge badge-ok">done</span>{% endif %}</li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<form class="card" method="post" action="/console/settings/model" aria-labelledby="model-h">
+  <h2 id="model-h">Model</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <div class="field"><label for="m-url">Model address (OpenAI-compatible, ends in /v1)</label>
+    <input id="m-url" name="url" type="url" required maxlength="2048" value="{{ f.get('url') or model.url }}" placeholder="http://192.168.1.20:8000/v1"></div>
+  <div class="field"><label for="m-model">Model name (blank: the first one the server lists)</label>
+    <input id="m-model" name="model" type="text" maxlength="200" value="{{ f.get('model') or model.model }}"></div>
+  <div class="field"><label for="m-key">API key</label>
+    <input id="m-key" name="key" type="password" autocomplete="new-password" maxlength="4096" value="">
+    <p class="muted small">{% if model.key_set %}Saved: a key is set. Leave this empty to keep it for the same host. A key is never sent to another host: saving a different host with this field empty clears the stored key.{% else %}No key is set. Leave it empty if your server needs none.{% endif %}</p></div>
+  <label class="check"><input type="checkbox" name="lan_ok"> I accept plain http on my own network (prompts and the key cross it in clear text)</label>
+  {% if model.host_changed %}<p class="banner banner-warn" role="note">{{ icon('warn') }}<span>The saved host is not the one Jarvis is using now. {{ consent_note }} <a href="/settings/advice">Advice settings</a></span></p>
+  {% else %}<p class="muted small">{{ consent_note }} <a href="/settings/advice">Advice settings</a></p>{% endif %}
+  <p class="muted small">A new model applies the next time Jarvis starts (close the window, open Jarvis again).</p>
+  {% if model_test %}<p class="status-item" role="status">{{ model_test }}</p>{% endif %}
+  <div class="actions-row">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <button class="btn" type="submit" formaction="/console/settings/model/test">Test the connection</button>
+  </div>
+</form>
+
+<form class="card" method="post" action="/console/settings/web" aria-labelledby="web-h">
+  <h2 id="web-h">Web search</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <label class="check"><input type="checkbox" name="enabled"{% if web.enabled %} checked{% endif %}> Let Jarvis search the web and read the results</label>
+  <p class="muted small">Search queries leave this machine for the search address below, and the results go to your model. Off by default.</p>
+  <div class="field"><label for="w-url">Search address (SearXNG; blank: {{ web.default_url }})</label>
+    <input id="w-url" name="searxng_url" type="url" maxlength="2048" value="{{ web.url }}"></div>
+  {% if web_test %}<p class="status-item" role="status">{{ web_test }}</p>{% endif %}
+  <div class="actions-row">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <button class="btn" type="submit" formaction="/console/settings/web/test">Test search</button>
+  </div>
+</form>
+
+<form class="card" method="post" action="/console/settings/voice" aria-labelledby="voice-h" id="voice-form">
+  <h2 id="voice-h">Voice</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  {% if voice is none %}
+  <p class="muted">Voice settings need the real assistant; they are off in demo mode.</p>
+  {% else %}
+  <fieldset class="field"><legend>How Jarvis listens</legend>
+    <div class="choices">
+      <label class="chip"><input type="radio" name="choice" value="wake"{% if voice.choice == 'wake' %} checked{% endif %}><span>Wake phrase</span></label>
+      <label class="chip"><input type="radio" name="choice" value="ptt"{% if voice.choice == 'ptt' %} checked{% endif %}><span>Push-to-talk</span></label>
+      <label class="chip"><input type="radio" name="choice" value="muted"{% if voice.choice == 'muted' %} checked{% endif %}><span>Muted</span></label>
+    </div></fieldset>
+  <div class="field"><label for="v-wake">Wake phrase (two to four words, or just jarvis)</label>
+    <input id="v-wake" name="wake_phrase" type="text" maxlength="40" value="{{ voice.wake_phrase }}" placeholder="{{ wake_default }}"></div>
+  <div class="field"><label for="v-name">Voice</label>
+    <select id="v-name" name="voice">{% for n in voice.voices %}<option value="{{ n }}"{% if n == voice.voice %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    {% if not voice.voices_installed %}<p class="muted small">The voice models are not installed yet, so this list is the built-in choice.</p>{% endif %}
+    <button class="btn btn-sm" type="button" id="v-sample">{{ icon('play') }}<span>Hear this voice</span></button>
+    <span id="v-sample-note" class="muted small" role="status"></span></div>
+  <label class="check"><input type="checkbox" name="vocalinux_open"{% if voice.vocalinux_open %} checked{% endif %}> I use Vocalinux (dictation): its idle microphone must not pause Jarvis</label>
+  <p class="muted small">With this on, Jarvis cannot tell Vocalinux idle from dictating: do not say the wake phrase while you dictate. A mode change applies when the voice service next starts.</p>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save</button></div>
+  {% endif %}
+</form>
+
+<form class="card" method="post" action="/console/settings/autostart" aria-labelledby="login-h">
+  <h2 id="login-h">Start at login</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <p>Start at login is <strong>{{ 'on' if login.on else 'off' }}</strong>.</p>
+  {% if login.service %}<p class="muted small">Jarvis runs as the background service <span class="mono">{{ login.service }}</span>; this switch turns that one service on or off at login (no second launcher).</p>
+  {% elif login.on %}<p class="muted small">File: <span class="mono">{{ login.path }}</span></p><pre class="mono small">{{ login.text }}</pre>{% endif %}
+  <div class="actions-row">
+    {% if login.on %}<button class="btn" type="submit" name="state" value="off">Turn off</button>
+    {% else %}<button class="btn btn-primary" type="submit" name="state" value="on">Turn on</button>{% endif %}
+  </div>
+</form>
+
+<section class="card" aria-labelledby="svc-h">
+  <h2 id="svc-h">Services</h2>
+  <p class="muted small">Start or stop the apps Jarvis uses. Stopping one only stops what Jarvis started.</p>
+  <ul id="svc-list" class="set-list" data-api="/api/v1/console/services"><li class="muted">Loading</li></ul>
+</section>
+
+<section class="card" aria-labelledby="rem-h">
+  <h2 id="rem-h">Reminders</h2>
+  <p class="muted small">Today and tomorrow, from the Planner. Snooze or mark done here; your click is the approval.</p>
+  <ul id="rem-list" class="set-list" data-api="/api/v1/console/reminders"><li class="muted">Loading</li></ul>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/jarvis_settings.js"></script>{% endblock %}

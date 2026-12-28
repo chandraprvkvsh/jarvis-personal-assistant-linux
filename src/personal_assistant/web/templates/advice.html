@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Advice mode{% endblock %}
+{% block main %}
+<h1>Advice mode</h1>
+{% if error %}<p class="error" role="alert" id="err-advice">{{ error }}</p>{% endif %}
+
+<section class="card" aria-labelledby="adv-now-h">
+  <h2 id="adv-now-h">Right now</h2>
+  <p id="advice-now">{{ st.badge }}</p>
+  {% if st.banner %}<p class="banner banner-warn" role="note"><span>{{ st.banner }}</span></p>{% endif %}
+  <p class="muted small">Advice uses only the categories listed above, and only on the model host you confirm here. If the model moves to another machine, health and relationship turn off until you run this again.</p>
+</section>
+
+<form class="card" method="post" action="/settings/advice" id="advice-form" aria-labelledby="adv-set-h">
+  <h2 id="adv-set-h">Set up</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  {% if host %}
+  <p>Model host: <span class="mono" id="advice-host">{{ host }}</span> ({{ host_label }}).</p>
+  {% if warning %}<p class="banner banner-warn" role="note" id="advice-warning"><span><strong>Read this.</strong> {{ warning }}</span></p>{% endif %}
+  <fieldset class="field"><legend>Stored context advice may use on this host</legend>
+    {% for c in categories %}
+    <label class="check"><input type="checkbox" name="cat_{{ c }}" id="cat_{{ c }}"{% if st.effective.get(c) %} checked{% endif %}> {{ c|capitalize }}{% if c in ('health', 'relationship') %} <span class="muted small">(needs the confirmation below)</span>{% endif %}</label>
+    {% endfor %}
+  </fieldset>
+  <fieldset class="field"><legend>What your own new words may be sent to this host for</legend>
+    <label class="check"><input type="checkbox" name="purpose_log_structuring" id="purpose_log_structuring"{% if 'log_structuring' in (st.purposes or []) %} checked{% endif %}> Log structuring <span class="muted small">(each new log sentence you say, alone, is split into entries by the model; off: rules only; needs the confirmation below)</span></label>
+    <label class="check"><input type="checkbox" name="purpose_private_details" id="purpose_private_details"{% if 'private_details' in (st.purposes or []) %} checked{% endif %}> Private details <span class="muted small">(answers may use your saved health and relationship entries themselves, and Project Wellbeing's answer, not only counts; only for the categories ticked above and only for a model on this computer or your own network; needs the confirmation below)</span></label>
+  </fieldset>
+  <div class="field"><label for="confirm">To allow health, relationship, log structuring or private details, type the full host name shown above</label>
+    <input id="confirm" name="confirm" type="text" maxlength="255" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save Advice mode</button></div>
+  {% else %}
+  <p class="muted">No model is configured, or its address is refused by the endpoint policy, so there is nothing to grant context to. Run <code>pa doctor --llm</code>.</p>
+  {% endif %}
+</form>
+
+<form class="card" method="post" action="/settings/advice/revoke" id="advice-revoke" aria-labelledby="adv-rev-h">
+  <h2 id="adv-rev-h">Turn off</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <p class="muted">Immediately denies health, relationship, startup and finance context. General stays on.</p>
+  <div class="actions-row"><button class="btn" type="submit">Revoke now</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{
+  "evening": {
+    "tool": "rituals.evening",
+    "tier": "read",
+    "category": "general",
+    "phrases": [
+      "evening review",
+      "my evening review",
+      "wrap up my day",
+      "wrap up the day",
+      "shutdown",
+      "shutdown routine",
+      "end of day review",
+      "din ka review",
+      "aaj ka review",
+      "din ka wrap up"
+    ],
+    "history_phrases": ["last evenings", "my last 7 evenings", "pichhle din ke review"],
+    "api": {
+      "start": "POST /api/v1/rituals/evening/start",
+      "last": "GET /api/v1/rituals/evening/last",
+      "history": "GET /api/v1/rituals/evening/history?days=7",
+      "answer": "POST /api/v1/rituals/evening/answers",
+      "top3": "POST /api/v1/rituals/evening/top3"
+    },
+    "answer_questions": ["well", "open", "letgo"],
+    "notes": "Answers are the owner's words, stored by the owner's own call (API/CLI/voice logging with the usual approval). top3 only proposes tasks; each is created by the owner through POST /api/v1/console/quick/task with confirm=true."
+  }
+}

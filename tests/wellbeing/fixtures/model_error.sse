@@ -1,0 +1,20 @@
+data: {"type":"meta","conversationId":"73ea68ae-7da9-49ad-b071-c8e0eb3880d5","userMessageId":"004a4c0a-f6b8-4ac5-9ad2-0aef194997e0","assistantMessageId":"5615ed87-a6f5-4efd-91dc-202d7a54c8ae","requestId":"5dd6fa33-7e45-4660-b6d4-64dfc4c6c00b"}
+
+data: {"type":"status","stage":"analyzing"}
+
+data: {"type":"analysis","analysis":{"query":"How do I rest?","intent":"advice","domains":[],"domainConfidence":0.2,"domainReason":"No clear life domain detected.","subqueries":[],"usePersonalContext":true,"useKnowledge":false,"useWeb":false,"timeSensitive":false,"sensitivities":[],"correctionLikely":false}}
+
+data: {"type":"status","stage":"retrieving"}
+
+data: {"type":"status","stage":"reranking"}
+
+data: {"type":"evidence","items":[{"id":"efc44c5e-cbaa-4f28-a382-7c4a52c72481","label":"C1","type":"CONVERSATION","source":{"title":"New conversation","conversationId":"235425b0-7fa8-4305-9f2a-f9a72cd902e0","messageId":"efc44c5e-cbaa-4f28-a382-7c4a52c72481","visibility":"USER_PRIVATE","domain":null},"content":"User statement: how do I rest better","relevance":0.35,"authority":1,"recency":1,"personalRelevance":1,"confidence":0.9,"scores":{"final":0.6275000000000001}},{"id":"18c1d57c-67a7-4cb4-86ed-6db3755fd77b","label":"C2","type":"CONVERSATION","source":{"title":"Regular sleep timing and a short wind-down routine are the most consistently sup","conversationId":"e4736592-2087-47e5-a53e-e9f8ad461696","messageId":"18c1d57c-67a7-4cb4-86ed-6db3755fd77b","visibility":"USER_PRIVATE","domain":null},"content":"User statement: what is a sensible weekly rest routine for a founder","relevance":0.35,"authority":1,"recency":1,"personalRelevance":1,"confidence":0.9,"scores":{"final":0.6275000000000001}}]}
+
+data: {"type":"status","stage":"generating"}
+
+data: {"type":"status","stage":"researching","detail":"Preparing a general public research question…"}
+
+data: {"type":"warning","code":"web_search_failed","message":"Internet research was unavailable, so I could not verify this question against current sources. This does not mean that no research exists. Try a simpler public topic or retry later."}
+
+data: {"type":"error","code":"ai_unavailable","message":"AI service unavailable. Your local conversations and data are safe."}
+

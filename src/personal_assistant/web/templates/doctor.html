@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_icons.html" import status %}
+{% block title %}Doctor{% endblock %}
+{% block main %}
+<h1>Doctor</h1>
+{% if results %}
+<div class="card table-wrap"><table class="table">
+  <caption class="sr-only">Health checks</caption>
+  <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead>
+  <tbody>{% for r in results %}<tr><td><strong>{{ r.name }}</strong></td><td>{{ status(r.status, {'ok':'ok','warn':'warning','fail':'failed'}.get(r.status, r.status)) }}</td><td>{{ r.detail }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="card empty-card"><p>No results are available here yet. Run <code>pa doctor</code> in a terminal for the full check.</p></div>
+{% endif %}
+{% endblock %}

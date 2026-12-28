@@ -1,0 +1,38 @@
+# Health import: an independent, local, read-only product that attaches to the Jarvis Console.
+id = "health"
+title = "Health import"
+version = "0.1.0"
+description = "Reads a health export you place in this plug-in's data folder (Apple Health export.xml, or a Google Fit or Fitbit style CSV) and answers with summary numbers. It can also propose capture entries as text for you to review. Local only: no network, it changes nothing, and device names, source names and notes are never returned."
+protocol = "1.1"
+network = []
+
+[transport]
+kind = "stdio"
+command = ["python", "main.py"]
+
+[[tools]]
+name = "summary"
+description = "Last 7, 14 or 30 days of sleep per night, resting heart rate, steps, workouts and weight from your exported health files: averages, lowest and highest, days with data and a rough direction of change. Numbers only, read-only."
+tier = "read"
+category = "health"
+schema = { type = "object", additionalProperties = false, properties = { window = { type = "string", enum = ["7", "14", "30", "all"], description = "Days to cover: 7, 14, 30 or all three." } } }
+
+[[tools]]
+name = "status"
+description = "Which kinds of exported health file were read, the date range they cover, how many rows could not be parsed and how many values were set aside as implausible. No file names, device names or notes."
+tier = "read"
+category = "health"
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "propose_logs"
+description = "Proposes capture entries such as sleep hours or steps for recent days, as text for the owner to review on screen. It does not write anywhere; the owner approves any entry separately in Vitalis."
+tier = "confirm"
+category = "health"
+owner_only = true
+schema = { type = "object", additionalProperties = false, properties = { days = { type = "integer", minimum = 1, maximum = 30, description = "How many recent days to propose, up to 30." }, metric = { type = "string", enum = ["all", "sleep", "steps", "resting_hr", "workouts", "weight"], description = "Which metric to propose." } } }
+
+[[sources]]
+name = "health_summary"
+description = "One context line per metric family (sleep, resting heart rate, activity, weight): averages over the last 7 and 30 days. Numbers only."
+category = "health"

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Approvals{% endblock %}
+{% block main %}
+<h1>Approvals</h1>
+<p class="muted">The assistant proposes; nothing below runs until you approve it.</p>
+<p class="note" role="note">{{ icon('info') }}<span>Health actions, mental-health and desktop control are <strong>physical-only</strong>: they can be approved only here, from a notification button or with <code>pa approve</code>, never by voice.</span></p>
+{% if pending %}
+<ul class="stack">
+{% for a in pending %}
+  <li class="card approval">
+    <header class="card-head"><h2>{{ a.tool }}</h2><span class="badge badge-warn">{{ icon('warn') }}<span>needs your approval</span></span></header>
+    <p><strong>If you approve, Jarvis will do this:</strong></p>
+    <p class="preview">{{ a.preview }}</p>
+    {% if forgets.get(a.id) %}<p class="preview">{{ forgets[a.id] }}</p>{% endif %}
+    <details><summary>Exact arguments</summary><pre class="code">{{ a.args | tojson(indent=2) }}</pre></details>
+    <p class="muted small">Proposed {{ a.created_utc | ago }} (risk: {{ a.tier.value }})</p>
+    <div class="actions-row">
+      <form method="post" action="/approvals/{{ a.id }}/approve"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="btn btn-primary" type="submit">{{ icon('ok') }}<span>Approve</span></button></form>
+      <form method="post" action="/approvals/{{ a.id }}/reject"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="btn btn-danger" type="submit">{{ icon('bad') }}<span>Reject</span></button></form>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<div class="card empty-card"><p>Nothing is waiting for you.</p></div>
+{% endif %}
+<section class="card">
+  <h2>Proposals in your other apps</h2>
+  <p>Momentum proposals are accepted or rejected in Momentum. Vitalis proposals are always reviewed in Vitalis: the assistant never accepts them for you.</p>
+  <p class="actions-row"><a class="btn" href="{{ links.momentum }}">Open Momentum</a><a class="btn" href="{{ links.vitalis }}">Review in Vitalis</a></p>
+</section>
+{% endblock %}

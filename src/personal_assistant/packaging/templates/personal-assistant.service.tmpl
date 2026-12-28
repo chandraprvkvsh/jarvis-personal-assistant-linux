@@ -1,0 +1,29 @@
+[Unit]
+Description=Personal assistant (local web UI on 127.0.0.1, port 8780 by default)
+After=network-online.target
+# At most 5 starts in 5 minutes, then systemd stops retrying (a crash loop must not spin the CPU).
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=${exec_start} serve
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=78
+Nice=10
+CPUQuota=200%
+NoNewPrivileges=yes
+LimitCORE=0
+# No core dumps (they could contain tokens in memory). PrivateTmp works for user units here
+# (verified with `systemd-run --user -p PrivateTmp=yes`); remove it if a distribution cannot set up the mount namespace.
+PrivateTmp=yes
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=MKL_NUM_THREADS=2
+Environment=HF_HUB_DISABLE_TELEMETRY=1
+${environment}
+# ProtectSystem/ProtectHome are not enabled: untested for user units.
+
+[Install]
+WantedBy=default.target

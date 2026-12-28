@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notes search{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{% block main %}
+<div class="page-head"><div><h1>Notes search</h1><p class="lede">Full-text search across the folders you added on the Data page.</p></div></div>
+<form class="card row-form" id="search-form" role="search"><div class="field grow"><label for="q">Search your notes</label><input id="q" type="search" value="{{ q }}" maxlength="200" autocomplete="off" required></div><button class="btn btn-primary" type="submit">{{ icon('search') }}<span>Search</span></button></form>
+<section class="card" id="sem" aria-labelledby="sem-h" hidden>
+  <h2 id="sem-h">Search mode</h2>
+  <div class="mode-row"><span id="mode-badge" class="badge badge-quiet">keyword</span><span class="muted small" id="sem-text"></span></div>
+  <div class="actions-row"><label class="check"><input type="checkbox" id="sem-toggle"> Also search by meaning (semantic)</label><button class="btn btn-sm" type="button" id="sem-index">{{ icon('refresh') }}<span>Build index</span></button></div>
+</section>
+<div id="results" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/search.js"></script>{% endblock %}

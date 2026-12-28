@@ -1,0 +1,62 @@
+# Near-names that must never wake the assistant, even inside the edit-distance tolerance of a wake phrase.
+# One lowercase word per line; '#' starts a comment. Used by voice/native/wake.py (fuzzy_wake_filter).
+# A heard word that equals the wanted wake word is never denied, so a phrase can still be set to any of these.
+# Sources: the measured false accept "hey Peta" -> "Hey, Petta", the wake_gen synthetic set,
+# and common names / words one or two edits from "jarvis" (the default phrase "hey jarvis") and from "hey petra"
+# (the phrase suggested when another tool that listens for "jarvis" is installed).
+
+# near "petra"
+peta
+petta
+petah
+pita
+pietra
+petri
+petrie
+tetra
+pedra
+patra
+petrah
+petre
+petera
+petrea
+debra
+vera
+sierra
+peter
+pedro
+pietro
+petal
+pedal
+retro
+metro
+petrol
+patrol
+petty
+extra
+
+# near "jarvis" (another tool's wake word, and a common choice)
+travis
+marvis
+harvis
+jervis
+service
+nervous
+harvest
+davis
+mavis
+# The text check now needs the name word for word or a spelling from voice_wake_variants.txt, so these no
+# longer pass it anyway; they stay listed for the acoustic engine's stripping (acoustic_strip refuses a denied word)
+jarvik
+garvis
+darvis
+charvis
+jarvin
+jarvie
+jarvey
+jarred
+jarrett
+yarvis
+purvis
+parvis
+carvis

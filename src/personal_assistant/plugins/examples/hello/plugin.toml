@@ -1,0 +1,37 @@
+# Reference plug-in (stdio, JSON lines). Copy this folder to start a new plug-in.
+id = "hello"
+title = "Hello"
+version = "0.1.0"
+description = "A tiny example plug-in: greets you and contributes one context line. It has no network access and stores nothing."
+protocol = 1
+network = []
+
+[transport]
+kind = "stdio"
+command = ["python", "main.py"]
+
+[[tools]]
+name = "greet"
+description = "Return a short greeting for a name."
+tier = "read"
+category = "general"
+schema = { type = "object", additionalProperties = false, required = ["name"], properties = { name = { type = "string", maxLength = 40 } } }
+
+[[tools]]
+name = "shout"
+description = "Return the given word in capital letters."
+tier = "low"
+category = "general"
+schema = { type = "object", additionalProperties = false, required = ["word"], properties = { word = { type = "string", maxLength = 40 } } }
+
+[[tools]]
+name = "ping"
+description = "Record a ping in the plug-in's own folder."
+tier = "confirm"
+category = "startup"
+schema = { type = "object", additionalProperties = false, properties = { times = { type = "integer", minimum = 1, maximum = 3 } } }
+
+[[sources]]
+name = "today"
+description = "One line saying the plug-in is alive."
+category = "general"

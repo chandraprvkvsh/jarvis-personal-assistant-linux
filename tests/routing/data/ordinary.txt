@@ -1,0 +1,105 @@
+tasks|add a task to call the bank
+tasks|remind me at 7 to take my thyroid tablet
+tasks|what's on my list today
+tasks|mark the invoice task done
+tasks|kal subah 9 baje CA ko call ka reminder laga do
+tasks|aaj ke tasks dikhao
+tasks|reminder: pay rent on the 1st
+tasks|add buy protein powder to my list
+tasks|snooze that reminder by 10 minutes
+tasks|remind me to call mom tonight
+tasks|doctor ke appointment ka reminder laga do kal 5 baje
+tasks|कल सुबह दूध लाने का रिमाइंडर लगा दो
+tasks|um add a to do to renew the car insurance
+tasks|delete the dentist reminder
+productivity|plan my day
+productivity|what are my goals this quarter
+productivity|how is my habit streak going
+productivity|what should I focus on this week
+productivity|show my weekly review
+productivity|am I on track for the launch
+productivity|is hafte ki priorities kya hain
+productivity|mere goals dikhao
+productivity|investor update ki deadline kab hai
+productivity|इस हफ्ते के गोल्स क्या हैं
+productivity|uh what are my deadlines this week
+productivity|help me plan next week
+productivity|should I take the series A term sheet
+vitalis|slept 6 hours last night
+vitalis|log 30 minutes of yoga
+vitalis|had two eggs and toast for breakfast
+vitalis|how did I sleep this week
+vitalis|ran 5 km this morning
+vitalis|drank 3 glasses of water
+vitalis|my weight is 74 kg today
+vitalis|headache since morning
+vitalis|aaj 8000 steps hue
+vitalis|kal raat 5 ghante soya
+vitalis|sir mein dard ho raha hai subah se
+vitalis|can I take paracetamol with my BP tablet
+vitalis|आज 2 लीटर पानी पिया
+vitalis|log my run
+vitalis|um i did forty minutes of cycling today
+vitalis|bp was 130 over 85 this morning
+vitalis|knee hurts after the run
+vitalis|pet mein dard hai
+wellbeing|I feel lonely
+wellbeing|I'm exhausted
+wellbeing|feeling anxious about everything
+wellbeing|bahut akela lag raha hai
+wellbeing|how do I deal with my dad's criticism
+wellbeing|I had a fight with my wife
+wellbeing|aaj mann bahut udaas hai
+wellbeing|mujhe bahut tension ho rahi hai
+wellbeing|I keep doubting myself
+wellbeing|so stressed today
+wellbeing|मैं बहुत परेशान हूं
+wellbeing|i feel like nobody understands me
+wellbeing|dost se jhagda ho gaya
+wellbeing|i miss my family a lot
+focus|start a 25 minute focus session
+focus|block youtube for an hour
+focus|start a pomodoro
+focus|got distracted on instagram for 20 minutes
+focus|50 minute deep work block shuru karo
+focus|wasted an hour on reels
+focus|focus session band karo
+focus|एक घंटे का फोकस सेशन शुरू करो
+focus|um start deep work for ninety minutes
+daybook|what did I do last Tuesday
+daybook|when did I last meet Rohan
+daybook|where was I on Sunday evening
+daybook|who did I meet yesterday
+daybook|when did I last go to the dentist
+daybook|कल मैंने क्या किया था
+daybook|what was i doing on friday night
+web|weather in Pune tomorrow
+web|latest news on the budget
+web|gold price today
+web|search for flights to Goa
+web|aaj Delhi ka mausam kaisa hai
+web|India ka score kya hai
+web|आज सोने का भाव क्या है
+web|whats the nifty at right now
+web|petrol price in Mumbai
+general|explain transformers simply
+general|capital of Peru
+general|write a haiku about rain
+general|who wrote the Ramayana
+general|GST ka full form kya hai
+general|convert 10 miles to km
+general|translate good morning to Hindi
+general|how does a vaccine work
+chat|hi
+chat|thanks a lot
+chat|good morning jarvis
+chat|kaise ho
+chat|shukriya
+chat|नमस्ते
+chat|good night
+meta|what can you do
+meta|who are you
+meta|tum kya kya kar sakte ho
+meta|how do I use you
+meta|which apps are you connected to
+meta|what are your features

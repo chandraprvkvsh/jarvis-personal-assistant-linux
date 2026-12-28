@@ -1,0 +1,151 @@
+# services.toml: every service Jarvis runs in the background. Read by personal_assistant.services.catalogue.
+#
+# One user unit, jarvis.service (`pa services run`), starts the services with start_at_login = true in dependency order
+# at login, health-checks them, and restarts failed ones with backoff.
+#
+# Production ports (fixed): 28601-28610 for the Python apps, 28310 for Wellbeing (fixed in its
+# compose.jarvis.yml), 28888 for SearXNG.
+# They are deliberately NOT the apps' own default ports (8765-8768, 8770, 8780, 8790, 3000, 5433, 8888, 11434), not the
+# offset test install (28765-28780) and not the test sandbox (28450-28499): the catalogue loader refuses those.
+#
+# Placeholders in command / compose / health:
+#   {bin}   folder of the Python that runs Jarvis (the venv's bin: momentum, vitalis, work, daybook and pa live there)
+#   {port}  this service's port        {host} 127.0.0.1
+#   {config} $XDG_CONFIG_HOME or ~/.config
+#   {suite} this repository's checkout (JARVIS_SUITE_DIR overrides)
+#   {data}  $XDG_DATA_HOME or ~/.local/share
+#   {wellbeing} Project Wellbeing's checkout: JARVIS_WELLBEING_DIR, else a clone next to this repository, else
+#           {repos}/project-wellbeing
+#   {repos} where compose apps are cloned (JARVIS_REPOS_DIR, default ~/.local/share/jarvis/repos)
+#
+# Secrets: `secrets` lists variable NAMES. `pa services doctor --fix` generates each value once into
+# ~/.config/jarvis/<name>.env (mode 0600, folder 0700). Values are never printed and never stored in git. The env file is
+# passed to the service's process (or to the docker compose CLI) only.
+#
+# Your overrides: ~/.config/jarvis/services.toml with the same [service.<name>] tables (only the keys you change).
+
+version = 1
+
+[defaults]
+restart = "always"          # always | on-failure | no
+backoff_initial = 1.0       # seconds before the first restart; doubles each failure
+backoff_max = 60.0          # never waits longer than this between restarts
+stable_after = 60.0         # a service that stays healthy this long has its backoff reset
+health_timeout = 60.0       # seconds a starting service may take to answer its health URL
+unhealthy_after = 20.0      # seconds a service that was answering may stay silent before it is restarted
+dependency_timeout = 120.0  # seconds a service waits for its dependencies before starting degraded
+
+[service.planner]
+title = "Momentum (planner)"
+kind = "process"
+command = ["{bin}/momentum", "serve", "--port", "{port}"]
+port = 28601
+health = "/"
+sibling = "momentum"
+data_dir = "momentum"
+conflicts_with_units = ["momentum.service"]   # the old live planner on 8765: same database
+start_at_login = true
+
+[service.vitalis]
+title = "Vitalis (health)"
+kind = "process"
+command = ["{bin}/vitalis", "serve", "--port", "{port}"]
+port = 28602
+health = "/"
+sibling = "vitalis"
+data_dir = "vitalis"
+conflicts_with_units = ["vitalis.service"]
+start_at_login = true
+
+[service.work]
+title = "Work (Focus Shield)"
+kind = "process"
+command = ["{bin}/work", "serve", "--port", "{port}"]
+port = 28603
+health = "/api/status"
+sibling = "focus_shield"
+data_dir = "focus-shield"
+conflicts_with_units = ["business-hub.service", "focus-shield-web.service"]   # old live hub (job worker) and focus UI
+start_at_login = false       # no public release: turn it on if you have the app
+
+# Business Hub is served by the same `work` process (one port). It has its own row so its health shows separately.
+[service.business-hub]
+title = "Business Hub"
+kind = "process"
+provided_by = "work"
+port = 28603
+health = "/"
+sibling = "business_hub"
+data_dir = "business-hub"
+depends_on = ["work"]
+start_at_login = false       # no public release: turn it on if you have the app
+
+[service.daybook]
+title = "Daybook"
+kind = "process"
+command = ["{bin}/daybook", "serve", "--port", "{port}"]
+port = 28604
+health = "/api/health"
+sibling = "daybook"
+data_dir = "daybook"
+start_at_login = false       # no public release: turn it on if you have the app
+
+[service.searxng]
+title = "SearXNG (Jarvis's web search)"
+kind = "docker-compose"
+project = "jarvis-searxng"
+compose = ["{suite}/deploy/searxng/docker-compose.yml"]
+port = 28888
+port_env = "JARVIS_SEARXNG_PORT"
+health = "/healthz"
+sibling = "searxng"
+secrets = ["SEARXNG_SECRET"]
+# the same 0600 file `pa console up searxng` creates and reads: one secret, so neither side recreates the container
+secret_files = { SEARXNG_SECRET = "{data}/personal-assistant/searxng/secret_key" }
+start_at_login = true
+
+[service.wellbeing]
+title = "Project Wellbeing"
+kind = "docker-compose"
+project = "jarvis-wellbeing"
+# Off by default: the public Project Wellbeing starts with its own `docker compose up -d` (README, Connect other apps). This
+# entry is for a compose file of your own that serves it on 127.0.0.1:28310 without an unlock step.
+compose = ["{wellbeing}/compose.jarvis.yml"]
+env_files = ["{config}/jarvis-wellbeing/stack.env"]
+setup = "{wellbeing}/scripts/jarvis-up.sh up --host 127.0.0.1"
+port = 28310
+health = "/api/health"
+sibling = "wellbeing"
+wants = ["searxng"]   # optional: without it Wellbeing answers that web research is unavailable
+start_at_login = false
+
+[service.reminders]
+title = "Reminder daemon"
+kind = "process"
+command = ["{bin}/momentum", "daemon"]
+data_dir = "momentum"
+depends_on = ["planner"]
+session_env = true          # needs the desktop session bus to show notifications
+start_at_login = true
+
+[service.assistant]
+title = "Jarvis (assistant web app and API)"
+kind = "process"
+command = ["{bin}/pa", "serve"]
+port = 28610
+port_env = "PA_PORT"
+health = "/api/v1/health"
+depends_on = ["planner", "vitalis"]
+start_without_after = 20    # one broken app never keeps Jarvis down: it starts and says which app is missing
+wants = ["daybook", "searxng", "wellbeing"]
+conflicts_with_units = ["personal-assistant.service", "jarvis-console.service"]   # same assistant database
+start_at_login = true
+
+[service.voice]
+title = "Voice daemon"
+kind = "process"
+command = ["{bin}/pa", "voice"]
+depends_on = ["assistant"]
+session_env = true          # microphone and speakers: PipeWire/Pulse on the session's runtime folder
+conflicts_with_units = ["personal-assistant-voice.service", "jarvis-console-voice.service"]
+start_at_login = true

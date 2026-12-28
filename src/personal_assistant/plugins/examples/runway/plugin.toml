@@ -1,0 +1,37 @@
+# Runway and cash: an independent, local, read-only product that attaches to the Jarvis Console.
+id = "runway"
+title = "Runway and cash"
+version = "0.1.0"
+description = "Reads a bank or accounting CSV export that you place in this plug-in's data folder and answers how many months of runway you have. Local only: no network, it never changes the file, and transaction descriptions are never returned."
+protocol = 1
+network = []
+
+[transport]
+kind = "stdio"
+command = ["python", "main.py"]
+
+[[tools]]
+name = "summary"
+description = "Cash on hand, average monthly burn over the last three full months, runway in months with a range, top spending categories and largest outflows from the exported transactions file. Numbers only: no merchant names or descriptions."
+tier = "read"
+category = "startup"
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "scenario"
+description = "What-if runway: applies a monthly hire cost, a revenue change in percent and a one-off spend to the three-month averages and shows runway before and after, with the formula."
+tier = "read"
+category = "startup"
+schema = { type = "object", additionalProperties = false, properties = { hire_cost_per_month = { type = "number", minimum = 0, maximum = 1000000000, description = "Extra monthly cost, for example a hire." }, revenue_change_percent = { type = "number", minimum = -100, maximum = 1000, description = "Change in monthly revenue, in percent." }, one_off_spend = { type = "number", minimum = 0, maximum = 1000000000000, description = "A single one-off payment." } } }
+
+[[tools]]
+name = "status"
+description = "Whether the transactions file was found, how old it is, how many rows were read and how many rows could not be parsed."
+tier = "read"
+category = "startup"
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[sources]]
+name = "finance"
+description = "One context line of numbers: cash on hand, average net burn and runway in months. No merchant names, no descriptions."
+category = "startup"

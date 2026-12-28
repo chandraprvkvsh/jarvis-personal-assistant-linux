@@ -1,0 +1,61 @@
+# Protocol 1.1 test plug-in (tests only). Exercises error pass-through, owner_text, owner_only, per-tool timeouts and
+# per-call categories. Some replies are hostile on purpose (ANSI, control characters, fence markers, tracebacks).
+id = "modern"
+title = "Modern"
+version = "1.1.0"
+description = "Test-only plug-in for protocol 1.1: errors, owner-only text, slow tools and per-call categories."
+protocol = "1.1"
+network = []
+
+[transport]
+kind = "stdio"
+command = ["python", "main.py"]
+
+[[tools]]
+name = "fail"
+description = "Fails with a long error message."
+tier = "read"
+category = "general"
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "fail_write"
+description = "A write that fails with an error message."
+tier = "low"
+category = "general"
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "peek"
+description = "Returns a short text and a longer text for the owner."
+tier = "read"
+category = "startup"
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "propose"
+description = "Proposes entries as text for the owner to review."
+tier = "confirm"
+category = "general"
+owner_only = true
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "slow"
+description = "Answers after about one and a half seconds."
+tier = "read"
+category = "general"
+timeout_s = 4
+schema = { type = "object", additionalProperties = false, properties = {} }
+
+[[tools]]
+name = "labelled"
+description = "Returns a line labelled with the given category."
+tier = "read"
+category = "startup"
+schema = { type = "object", additionalProperties = false, required = ["label"], properties = { label = { type = "string", enum = ["general", "startup", "finance", "health", "relationship", "bogus", "none"] } } }
+
+[[sources]]
+name = "today"
+description = "One line saying the plug-in is alive."
+category = "startup"

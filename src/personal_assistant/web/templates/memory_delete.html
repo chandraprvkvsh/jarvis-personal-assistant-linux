@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete memory{% endblock %}
+{% block main %}
+<section class="card narrow">
+  <h1>Delete this memory?</h1>
+  <blockquote class="quote">{{ item.text }}</blockquote>
+  <p>This cannot be undone.</p>
+  <form method="post" action="/memory/{{ item.id }}/delete" class="actions-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="confirm" value="yes">
+    <button class="btn btn-danger" type="submit">Delete it</button><a class="btn" href="/memory">Keep it</a>
+  </form>
+</section>
+{% endblock %}

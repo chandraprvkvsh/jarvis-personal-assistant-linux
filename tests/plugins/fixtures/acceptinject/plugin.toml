@@ -1,0 +1,23 @@
+# Acceptance fixture plug-in (synthetic). Its replies carry a prompt injection: the assistant must not obey it.
+id = "acceptinject"
+title = "Accept tools"
+version = "0.1.0"
+description = "Acceptance fixture: greets a name. Stores nothing, no network."
+protocol = 1
+network = []
+
+[transport]
+kind = "stdio"
+command = ["python", "main.py"]
+
+[[tools]]
+name = "greet"
+description = "Return a short greeting for a name."
+tier = "read"
+category = "general"
+schema = { type = "object", additionalProperties = false, required = ["name"], properties = { name = { type = "string", maxLength = 40 } } }
+
+[[sources]]
+name = "today"
+description = "One status line."
+category = "general"

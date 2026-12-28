@@ -1,0 +1,77 @@
+# Jarvis's SearXNG settings: one user, loopback only. Merged over the image's defaults (use_default_settings).
+# Keys checked against the image's own searx/settings.yml and searx/settings_defaults.py (release 2026.10.17-1c10abe2d)
+# and docs.searxng.org/admin/settings/.
+# NO secret here: server.secret_key comes from the SEARXNG_SECRET environment variable (settings_defaults.py:
+# `'secret_key': SettingsValue(str, environ_name='SEARXNG_SECRET')`), which the launcher reads from a 0600 file.
+use_default_settings:
+  engines:
+    # Engines that need no API key or account, kept because they answered from this machine's IP live
+    # test (10 queries per engine, one engine per request):
+    #   general: duckduckgo web 10/10 (94% of top-5 rows on topic), seznam 10/10 (84%), mojeek 5/10 (100%; "access
+    #            denied" in bursts), bing 10/10 but only 34% on topic (dictionary and login pages for plain questions:
+    #            kept as the engine that always answers, with a low weight), wikipedia 10/10 (infobox for a name),
+    #            ddg definitions 9/10 (instant answers)
+    #   news:    bing news 10/10, duckduckgo news 10/10, yahoo news 10/10, mojeek news 9/10, wikinews 10/10
+    # Left out, same test: duckduckgo (html endpoint: CAPTCHA 10/10; "duckduckgo web" is the endpoint that answers),
+    # brave and brave.news (too many requests 10/10), wikidata, google, google news, startpage, qwant, yahoo, yep,
+    # dogpile, swisscows (access denied / CAPTCHA / HTTP error on every query), dictzone (access denied), mwmbl
+    # (answers, but off-topic rows), stackoverflow / askubuntu / superuser (answer, 10 to 26% on topic), mdn (fine
+    # for web-platform names, but in the dev run its rows led the list for python, mkdir and sqlite questions and
+    # used up the page reads), marginalia (needs an API key). yandex answered 10/10 with 98% on topic and is NOT enabled: it would send every search to
+    # a Russian service; add `yandex` here (and `disabled: false` below) if you accept that.
+    keep_only:
+      - duckduckgo web
+      - mojeek
+      - seznam
+      - bing
+      - wikipedia
+      - ddg definitions
+      - bing news
+      - duckduckgo news
+      - mojeek news
+      - yahoo news
+      - wikinews
+      - currency
+
+general:
+  debug: false
+  enable_metrics: false         # no per-engine stats kept in memory or shown on /stats
+  instance_name: "Jarvis search"
+
+server:
+  limiter: false                # bot detection off: loopback, single user (the limiter also needs valkey)
+  public_instance: false
+  image_proxy: false
+  method: "GET"
+
+search:
+  safe_search: 1                # 0 off, 1 moderate, 2 strict
+  autocomplete: ""              # no keystroke-by-keystroke queries to a third party
+  formats: [html, json]         # json: the assistant's client asks for format=json
+
+outgoing:
+  request_timeout: 5.0          # seconds per engine request
+  max_request_timeout: 8.0
+  enable_http2: true
+
+ui:
+  query_in_title: false
+
+engines:
+  - name: duckduckgo web        # shipped disabled; duckduckgo.com (not the html endpoint, which answers CAPTCHA here)
+    disabled: false
+  - name: mojeek                # shipped inactive; independent index, no key
+    inactive: false
+  - name: seznam                # shipped disabled; some rows are Czech pages, so a little below the others
+    disabled: false
+    weight: 0.8
+    timeout: 3.0                # median 1.9 s here; a slow answer must not hold the whole search for 5 s
+  - name: bing                  # shipped disabled; always answers, often off topic: ranks below the others
+    disabled: false
+    weight: 0.3
+  - name: ddg definitions       # shipped disabled; DuckDuckGo's instant-answer API (an abstract for a name)
+    disabled: false
+  - name: mojeek news           # shipped inactive
+    inactive: false
+  - name: yahoo news            # shipped inactive
+    inactive: false

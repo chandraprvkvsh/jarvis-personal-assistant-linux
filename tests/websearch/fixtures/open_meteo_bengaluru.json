@@ -1,0 +1,16 @@
+{
+  "_note": "Open-Meteo response shapes (geocoding-api /v1/search, api /v1/forecast) as seen live on 2026-12-23; values are synthetic (24 C, light rain).",
+  "geo": {"results": [
+    {"id": 1277333, "name": "Bengaluru", "latitude": 12.97194, "longitude": 77.59369, "country_code": "IN",
+     "admin1": "Karnataka", "country": "India", "population": 8443675, "timezone": "Asia/Kolkata"},
+    {"id": 1277334, "name": "Bengaluru Rural", "latitude": 13.2, "longitude": 77.6, "country_code": "IN",
+     "admin1": "Karnataka", "country": "India", "population": 990923}
+  ]},
+  "forecast": {
+    "latitude": 12.97, "longitude": 77.59, "timezone": "Asia/Kolkata",
+    "current": {"time": "2026-12-23T17:00", "temperature_2m": 24.2, "weather_code": 61, "wind_speed_10m": 9.2},
+    "daily": {"time": ["2026-12-23", "2026-12-24"], "temperature_2m_max": [26.8, 27.4],
+              "temperature_2m_min": [16.3, 15.2], "precipitation_probability_max": [60, 10],
+              "weather_code": [61, 3]}
+  }
+}

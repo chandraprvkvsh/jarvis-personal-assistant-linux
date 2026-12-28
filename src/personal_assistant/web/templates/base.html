@@ -1,0 +1,98 @@
+{% from "_icons.html" import icon %}
+<!doctype html>
+<html lang="en" data-theme="{{ appearance.theme }}" data-density="{{ appearance.density }}" data-text="{{ appearance.text_size }}" data-motion="{{ 'reduced' if appearance.reduced_motion else 'full' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="csrf-token" content="{{ csrf }}">
+<title>{% if bare_title %}{{ assistant_name }}{% else %}{% block title %}{{ title or assistant_name }}{% endblock %} - {{ assistant_name }}{% endif %}</title>
+<link rel="icon" href="/static/icons/jarvis-mark.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/jarvis-mark-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/icons/jarvis-mark-256.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="/static/css/app.css">
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body data-page="{{ active }}" data-fake="{{ 1 if fake else 0 }}" data-kill="{{ 1 if kill_switch else 0 }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell" id="shell" data-sidebar="expanded" data-mobile-nav="closed">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <div class="side-top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>{{ assistant_name }}</span></a>
+    <button class="btn btn-quiet btn-icon btn-sm" type="button" id="collapse-btn" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse sidebar ([)">{{ icon('sidebar') }}</button>
+  </div>
+  <nav aria-label="Main">
+  {% for group, items in nav_groups %}
+    <div class="nav-group">
+      <h2>{{ group }}</h2>
+      <ul class="nav">
+      {% for href, label, key in items %}
+        <li><a href="{{ href }}"{% if key == active %} aria-current="page"{% endif %} title="{{ label }}">{{ icon(key) }}<span>{{ label }}</span>{% if key == 'approvals' and pending_count %}<span class="count" data-pending-count aria-label="{{ pending_count }} pending">{{ pending_count }}</span>{% endif %}{% if key == 'memory' %}<span class="count" data-suggest-count aria-label="suggestions waiting" hidden>0</span>{% endif %}</a></li>
+      {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+  </nav>
+  <div class="side-foot">
+    <p class="side-hint"><kbd>Ctrl</kbd> <kbd>K</kbd> commands</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="main-col">
+<header class="topbar">
+  <button class="btn btn-quiet btn-icon" type="button" id="nav-open" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}</button>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+  {% for label, href in crumbs %}
+    {% if loop.last %}<li><span aria-current="page">{{ label }}</span></li>{% else %}<li><a href="{{ href }}">{{ label }}</a></li>{% endif %}
+  {% endfor %}
+  </ol></nav>
+  <div class="top-actions">
+    <a class="status-chip" id="model-chip" href="/settings#model" data-state="" title="Model status"><span class="dot-s" aria-hidden="true"></span><span class="chip-text">Model</span><span class="sr-only" id="model-chip-sr">status loading</span></a>
+    <a class="status-chip" id="kill-chip" href="/settings#kill" data-state="{{ 'bad' if kill_switch else 'ok' }}" title="Kill switch">{{ icon('power') }}<span class="chip-text">Kill switch {{ 'ON' if kill_switch else 'off' }}</span></a>
+    {% if advice %}<a class="status-chip" id="advice-chip" href="/settings/advice" data-state="{{ 'warn' if advice.needs_setup else 'ok' }}" title="Advice mode: which stored context the advice path may use, and on which kind of model host"><span class="chip-text">{{ advice.badge }}</span></a>{% endif %}
+    <span class="status-chip" id="queue-chip" data-state="warn" title="The model is answering another request" hidden><span class="dot-s" data-state="busy" aria-hidden="true"></span><span class="chip-text" id="queue-text">Model busy</span></span>
+    <span class="status-chip" id="voice-chip" data-state="" title="Voice state"><span class="dot-s" aria-hidden="true"></span><span class="chip-text">Voice idle</span></span>
+    <div class="pop-wrap">
+      <button class="btn btn-quiet btn-icon bell" type="button" id="bell-btn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="bell-pop">{{ icon('bell') }}<span class="count" id="bell-count"{% if not pending_count %} hidden{% endif %}>{{ pending_count }}</span></button>
+      <div class="pop" id="bell-pop" hidden><h2>Waiting for you</h2><ul id="bell-list"><li class="muted small">Loading</li></ul></div>
+    </div>
+    <button class="btn btn-quiet btn-icon" type="button" id="theme-btn" aria-label="Switch theme" title="Switch theme">{{ icon('sun') }}</button>
+    <button class="btn btn-sm" type="button" id="palette-btn" aria-haspopup="dialog" title="Commands (Ctrl+K)">{{ icon('command') }}<span class="btn-text">Commands</span></button>
+  </div>
+</header>
+<section id="approval-banner" class="banner banner-warn approval-banner" role="region" aria-label="Approval waiting" hidden>
+  {{ icon('warn') }}<div class="grow"><strong id="ab-text"></strong> <span id="ab-code" class="ab-code" hidden></span> <span id="ab-time" class="muted small" aria-hidden="true"></span> <strong id="ab-stale" hidden></strong> <a href="/approvals">Open Approvals</a></div>
+  <div class="actions-row"><button class="btn btn-primary btn-sm" type="button" id="ab-approve">{{ icon('ok') }}<span>Approve</span></button><button class="btn btn-danger btn-sm" type="button" id="ab-reject">{{ icon('bad') }}<span>Reject</span></button></div>
+  <div id="ab-live" class="sr-only" role="status" aria-live="assertive"></div>
+</section>
+<div id="offline-bar" class="offline-bar" role="status" hidden>{{ icon('wifi-off') }} You are offline or the assistant stopped answering. Showing the last data.</div>
+{% if kill_switch %}
+<div class="banner banner-bad" role="alert" id="kill-banner">{{ icon('power') }}<span><strong>Kill switch is ON.</strong> The assistant will not act or call tools. <a href="/settings#kill">Turn it off in Settings</a>.</span></div>
+{% endif %}
+{% if advice and advice.banner %}
+<div class="banner banner-warn" role="alert" id="advice-banner">{{ icon('warn') }}<span><strong>{{ advice.banner }}</strong> <a href="/settings/advice">Open Advice mode</a></span></div>
+{% endif %}
+<div class="banner banner-info" id="setup-banner" hidden>{{ icon('sparkle') }}<span class="grow"><strong>Finish setting up.</strong> A two minute check of your sources, notes folder and voice.</span><a class="btn btn-sm" href="/onboarding">Open setup</a><button class="btn btn-quiet btn-sm" type="button" id="setup-dismiss">Not now</button></div>
+<main id="main" class="page" tabindex="-1">
+{% if flash %}<p class="flash" role="status">{{ icon('ok') }}<span>{{ flash }}</span></p>{% endif %}
+{% block main %}{% endblock %}
+</main>
+<footer class="foot"><span>Everything runs on this computer. Risky actions wait for your click.</span></footer>
+</div>
+</div>
+<div class="toasts" id="toasts" role="region" aria-label="Notifications"><div id="toast-live" class="sr-only" role="status" aria-live="polite" aria-atomic="false"></div></div>
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <label class="sr-only" for="palette-input">Type a command or page name</label>
+  <input type="search" id="palette-input" placeholder="Jump to a page or run an action" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+  <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+  <div class="palette-foot"><span><kbd>Up</kbd> <kbd>Down</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+<script type="module" src="/static/js/shell.js"></script>
+<script type="module" src="/static/js/windowmem.js"></script>
+{# a fired reminder shows its Done / Snooze toast on every page of the open window (a module loads once per page, so the Console's own tag is harmless)#}
+<script type="module" src="/static/js/reminderbanner.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.personal-assistant</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>${exec_start}</string>
+    <string>serve</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
+  <key>Nice</key>
+  <integer>5</integer>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OMP_NUM_THREADS</key>
+    <string>2</string>
+    <key>OPENBLAS_NUM_THREADS</key>
+    <string>2</string>
+    <key>MKL_NUM_THREADS</key>
+    <string>2</string>
+    <key>HF_HUB_DISABLE_TELEMETRY</key>
+    <string>1</string>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>${log_dir}/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>${log_dir}/stderr.log</string>
+</dict>
+</plist>

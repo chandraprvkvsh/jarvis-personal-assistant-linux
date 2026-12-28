@@ -1,0 +1,36 @@
+# Sandbox SearXNG for `pa services smoke --sandbox`: always run as project jarvis-bg-test-searxng on a port in
+# 28450-28499 (JARVIS_BG_TEST_SEARXNG_PORT), loopback only, removed with `down -v` when the smoke check ends.
+# Same pinned image as Jarvis's production SearXNG (deploy/searxng/docker-compose.yml).
+services:
+  searxng:
+    image: ${JARVIS_SEARXNG_IMAGE:-docker.io/searxng/searxng@sha256:8bdd9aa136b2dc3b9332cf24714fa34a375b8a1949a1201ec900c24d7378596e}
+    user: "977:977"
+    read_only: true
+    tmpfs:
+      - "/tmp:size=16m,mode=1777,noexec,nosuid,nodev"
+      - "/etc/searxng:size=1m,uid=977,gid=977,mode=0755,noexec,nosuid,nodev"
+      - "/var/cache/searxng:size=32m,uid=977,gid=977,mode=0755,noexec,nosuid,nodev"
+    volumes:
+      - type: bind
+        source: ./searxng-settings.yml
+        target: /etc/searxng/settings.yml
+        read_only: true
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?SEARXNG_SECRET must come from the Jarvis env file}
+      SEARXNG_BASE_URL: http://127.0.0.1:${JARVIS_BG_TEST_SEARXNG_PORT:-28460}/
+      FORCE_OWNERSHIP: "false"
+    ports:
+      - "127.0.0.1:${JARVIS_BG_TEST_SEARXNG_PORT:-28460}:8080"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    pids_limit: 128
+    cpus: 1
+    mem_limit: 512m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s

@@ -1,0 +1,15 @@
+{% from "_icons.html" import status, icon %}
+<header class="card-head">
+  <h2 id="card-{{ card.id }}-h">{% if card.link %}<a href="{{ card.link }}">{{ card.title }}</a>{% else %}{{ card.title }}{% endif %}</h2>
+  <span class="card-head-r">{{ status(card.state, ('ok' if card.state == 'ok' else card.state ~ ': ' ~ card.reason)) }}<button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh aria-label="Refresh {{ card.title }}" title="Refresh">{{ icon('refresh') }}</button></span>
+</header>
+{% if card.rows %}
+<ul class="items">
+  {% for it in card.rows %}
+  <li><span class="item-label">{% if it.link %}<a href="{{ it.link }}">{{ it.label }}</a>{% else %}{{ it.label }}{% endif %}{% if it.detail %}<span class="muted small"> {{ it.detail }}</span>{% endif %}</span>{% if it.value %}<span class="item-value">{{ it.value }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% elif card.state == 'ok' %}
+<p class="muted">Nothing to show.</p>
+{% endif %}
+<p class="muted small">Updated {{ card.fetched_utc | ago }}</p>

@@ -1,0 +1,924 @@
+{
+ "_about": "Logging corpus: synthetic EN/Hinglish logging phrasings with the expected fast-path routing (no model). 'expect' is a tool name or one of clarify / planner; 'args' is a subset that must match (nested 'fields' too). today = 2026-12-22, a Tuesday.",
+ "defects": [
+  {
+   "text": "log 90 minutes of partner time with Asha",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "relationship_time",
+    "minutes": 90
+   }
+  },
+  {
+   "text": "log 2 hours of deep work on the pricing model",
+   "expect": "balance.log",
+   "args": {
+    "kind": "deep_work",
+    "minutes": 120
+   }
+  },
+  {
+   "text": "log 30 minutes of youtube",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "youtube",
+    "minutes": 30
+   }
+  },
+  {
+   "text": "mood check: feeling focused, 4 out of 5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "mood": "focused",
+     "rating": "4"
+    }
+   }
+  },
+  {
+   "text": "for breakfast I had two idlis and sambar",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "two idlis and sambar",
+     "items": "two idlis, sambar",
+     "slot": "breakfast"
+    }
+   }
+  },
+  {
+   "text": "spent 2 hours with my girlfriend",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "relationship_time",
+    "minutes": 120
+   }
+  },
+  {
+   "text": "aaj partner ke saath 2 ghante bitaye",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "relationship_time",
+    "minutes": 120
+   }
+  },
+  {
+   "text": "log 45 minutes of partner time",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "relationship_time",
+    "minutes": 45
+   }
+  },
+  {
+   "text": "aaj 3 ghante deep work kiya pitch deck pe",
+   "expect": "balance.log",
+   "args": {
+    "kind": "deep_work",
+    "minutes": 180
+   }
+  },
+  {
+   "text": "log 1 hour of deep work for the investor memo",
+   "expect": "balance.log",
+   "args": {
+    "kind": "deep_work",
+    "minutes": 60
+   }
+  }
+ ],
+ "phrasings": [
+  {
+   "group": "distraction",
+   "text": "log 30 minutes of youtube",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "youtube",
+    "minutes": 30
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "wasted an hour on instagram",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "instagram",
+    "minutes": 60
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "I spent 45 minutes scrolling reels",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "reels",
+    "minutes": 45
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "aaj 1 ghanta youtube dekha",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "youtube",
+    "minutes": 60
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "20 min twitter pe waste kiya",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "twitter",
+    "minutes": 20
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "log 15 mins of netflix",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "netflix",
+    "minutes": 15
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "lost 2 hours to reddit today",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "reddit",
+    "minutes": 120
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "doomscrolled for 40 minutes",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "doomscrolling",
+    "minutes": 40
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "log distraction: linkedin 25 minutes",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "linkedin",
+    "minutes": 25
+   }
+  },
+  {
+   "group": "distraction",
+   "text": "half an hour on the news, log it",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "news",
+    "minutes": 30
+   }
+  },
+  {
+   "group": "workout",
+   "text": "log gym 45 minutes",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "gym",
+    "minutes": 45
+   }
+  },
+  {
+   "group": "workout",
+   "text": "aaj gym gaya 1 ghanta",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "gym",
+    "minutes": 60
+   }
+  },
+  {
+   "group": "workout",
+   "text": "log a 30 minute workout",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "gym",
+    "minutes": 30
+   }
+  },
+  {
+   "group": "workout",
+   "text": "worked out for an hour",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "gym",
+    "minutes": 60
+   }
+  },
+  {
+   "group": "workout",
+   "text": "went for a run, 28 minutes",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "activity": "run",
+     "minutes": "28"
+    }
+   }
+  },
+  {
+   "group": "workout",
+   "text": "walked 40 minutes after dinner",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "activity": "walked",
+     "minutes": "40"
+    }
+   }
+  },
+  {
+   "group": "workout",
+   "text": "log yoga 20 min",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "activity": "yoga",
+     "minutes": "20"
+    }
+   }
+  },
+  {
+   "group": "workout",
+   "text": "subah 30 minute walk kiya",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "activity": "walk",
+     "minutes": "30"
+    }
+   }
+  },
+  {
+   "group": "workout",
+   "text": "log 25 minutes of cycling",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "activity": "cycling",
+     "minutes": "25"
+    }
+   }
+  },
+  {
+   "group": "workout",
+   "text": "swam for 45 minutes",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "activity": "swam",
+     "minutes": "45"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "I slept 7 hours",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21",
+     "notes": "slept 7 hours"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "slept badly last night, maybe 5 hours",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21",
+     "quality": "2"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "log sleep 6.5 hours",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "kal raat 8 ghante soya",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "went to bed at 1 am and woke up at 8",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21",
+     "bed": "01:00",
+     "wake": "08:00"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "log sleep, 4 out of 5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21",
+     "quality": "4"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "neend achhi aayi, 7 ghante",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21",
+     "quality": "4"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "log a 20 minute nap",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "sleep",
+   "text": "I only got 4 hours of sleep",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21"
+    }
+   }
+  },
+  {
+   "group": "sleep",
+   "text": "slept well, 8 hours",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "night_of": "2026-12-21",
+     "quality": "4"
+    }
+   }
+  },
+  {
+   "group": "water",
+   "text": "drank 2 litres of water",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "log 3 glasses of water",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "aaj 2 litre paani piya",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "had a bottle of water",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "log water intake 1.5 litres",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "log water 500 ml",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "I've had 6 glasses of water today",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "water",
+   "text": "log paani 3 glass",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "mood",
+   "text": "mood 4 out of 5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "4"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "feeling 3/5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "3"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "mood is low",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "mood": "low",
+     "rating": "2"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "log mood: great",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "mood": "great",
+     "rating": "5"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "mood 2/5, tired",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "2",
+     "mood": "tired"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "aaj mood accha hai",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "4"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "feeling pretty anxious today, 2 out of 5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "2"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "log my mood as 5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "5"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "mood theek thaak hai",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "3"
+    }
+   }
+  },
+  {
+   "group": "mood",
+   "text": "I'm feeling stressed",
+   "expect": "clarify",
+   "args": {}
+  },
+  {
+   "group": "mood",
+   "text": "log mood okay, 3 out of 5, long day",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "3"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "log lunch: dal, rice and salad",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "dal, rice and salad",
+     "items": "dal, rice, salad",
+     "slot": "lunch"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "had pizza for dinner, pretty junk",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "pizza (junk)",
+     "slot": "dinner"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "ate a healthy salad at 1 pm",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "a salad (healthy)",
+     "when": "2026-12-22T13:00"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "nashta mein poha khaya",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "poha",
+     "slot": "breakfast"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "dinner mein 2 roti aur sabzi khayi",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "2 roti aur sabzi",
+     "items": "2 roti, sabzi",
+     "slot": "dinner"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "log snack: a banana",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "a banana",
+     "slot": "snack"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "I ate biryani for lunch",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "biryani",
+     "slot": "lunch"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "breakfast was oats with milk at 8",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "oats with milk",
+     "slot": "breakfast",
+     "when": "2026-12-22T08:00"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "lunch mein rajma chawal khaya, heavy tha",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "rajma chawal (heavy)",
+     "slot": "lunch"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "had 3 eggs and toast",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "3 eggs and toast",
+     "items": "3 eggs, toast"
+    }
+   }
+  },
+  {
+   "group": "meal",
+   "text": "log dinner: khichdi, light",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "khichdi (light)",
+     "slot": "dinner"
+    }
+   }
+  }
+ ],
+ "heldout": [
+  {
+   "group": "heldout",
+   "text": "blew 35 minutes on instagram",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "instagram",
+    "minutes": 35
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "log 50 minutes of reddit",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "reddit",
+    "minutes": 50
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "aaj 2 ghante netflix dekha",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "netflix",
+    "minutes": 120
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "scrolled twitter for 15 minutes",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "gym 50 min",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "gym",
+    "minutes": 50
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "ran for 35 minutes",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "minutes": "35"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "log 1 hour of hiking",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "activity",
+    "fields": {
+     "minutes": "60"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "slept 6 hours, pretty restless",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "quality": "2"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "woke up at 6:30",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep",
+    "fields": {
+     "wake": "06:30"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "raat ko 6 ghante hi soya",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "sleep"
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "drank 4 glasses of water so far",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "heldout",
+   "text": "log 2 bottles of water",
+   "expect": "notes.quick_note",
+   "args": {}
+  },
+  {
+   "group": "heldout",
+   "text": "mood: 3/5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "3"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "my mood today is good",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "4"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "feeling 5 out of 5 after the demo",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "5"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "mood kharab hai, 2/5",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "2"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "had masala dosa for breakfast",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "slot": "breakfast",
+     "meal": "masala dosa"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "lunch was paneer and 2 rotis",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "slot": "lunch",
+     "meal": "paneer and 2 rotis"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "raat ko dal chawal khaya",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "food",
+    "fields": {
+     "meal": "dal chawal"
+    }
+   }
+  },
+  {
+   "group": "heldout",
+   "text": "log 2 hours with my wife",
+   "expect": "focus_shield.log_life",
+   "args": {
+    "kind": "relationship_time",
+    "minutes": 120
+   }
+  },
+  {
+   "group": "probe",
+   "text": "my mood is 3",
+   "expect": "vitalis.quick_log",
+   "args": {
+    "kind": "mood",
+    "fields": {
+     "rating": "3"
+    }
+   }
+  },
+  {
+   "group": "probe",
+   "text": "log 20 minutes of x",
+   "expect": "focus_shield.log_distraction",
+   "args": {
+    "category_name": "x",
+    "minutes": 20
+   }
+  }
+ ]
+}

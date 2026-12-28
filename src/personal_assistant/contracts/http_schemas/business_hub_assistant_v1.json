@@ -1,0 +1,651 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-assistant.invalid/schemas/business_hub_assistant_v1.json",
+  "title": "business-hub /api/assistant/v1",
+  "description": "Each $defs entry is a request or response body; x-endpoints maps routes to them.",
+  "$defs": {
+    "NextTask": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "due_date"
+      ],
+      "additionalProperties": false
+    },
+    "Deal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "org_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "org_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage": {
+          "type": "string"
+        },
+        "stage_changed_utc": {
+          "type": "integer"
+        },
+        "next_task": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NextTask"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "org_id",
+        "org_name",
+        "stage",
+        "stage_changed_utc",
+        "next_task"
+      ],
+      "additionalProperties": false
+    },
+    "Application": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "program": {
+          "type": "string"
+        },
+        "program_kind": {
+          "type": "string"
+        },
+        "cycle_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deadline_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "days_left": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items_total": {
+          "type": "integer"
+        },
+        "items_answered": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "program",
+        "program_kind",
+        "cycle_label",
+        "deadline_date",
+        "status",
+        "days_left",
+        "items_total",
+        "items_answered"
+      ],
+      "additionalProperties": false
+    },
+    "Task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "deal_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "org_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "application_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "due_date",
+        "kind",
+        "status",
+        "deal_id",
+        "org_id",
+        "application_id"
+      ],
+      "additionalProperties": false
+    },
+    "ListDealsResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "deals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Deal"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "deals"
+      ],
+      "additionalProperties": false
+    },
+    "ListApplicationsResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "applications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Application"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "applications"
+      ],
+      "additionalProperties": false
+    },
+    "ListTasksResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Task"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "tasks"
+      ],
+      "additionalProperties": false
+    },
+    "CreateTaskRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "kind": {
+          "enum": [
+            "follow_up",
+            "application",
+            "competitor",
+            "other"
+          ]
+        },
+        "deal_id": {
+          "type": "integer"
+        },
+        "org_id": {
+          "type": "integer"
+        },
+        "application_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "CreateTaskResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "write_id": {
+          "type": "integer"
+        },
+        "undo_until_utc": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "write_id",
+        "undo_until_utc"
+      ],
+      "additionalProperties": false
+    },
+    "CompleteTaskRequest": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "CompleteTaskResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "status": {
+          "const": "done"
+        },
+        "write_id": {
+          "type": "integer"
+        },
+        "undo_until_utc": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "write_id",
+        "undo_until_utc"
+      ],
+      "additionalProperties": false
+    },
+    "CreateInteractionRequest": {
+      "type": "object",
+      "properties": {
+        "deal_id": {
+          "type": "integer"
+        },
+        "org_id": {
+          "type": "integer"
+        },
+        "contact_id": {
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "note",
+            "call",
+            "meeting",
+            "other"
+          ]
+        },
+        "occurred_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "deal_id"
+          ]
+        },
+        {
+          "required": [
+            "org_id"
+          ]
+        },
+        {
+          "required": [
+            "contact_id"
+          ]
+        }
+      ]
+    },
+    "CreateInteractionResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "write_id": {
+          "type": "integer"
+        },
+        "undo_until_utc": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "write_id",
+        "undo_until_utc"
+      ],
+      "additionalProperties": false
+    },
+    "UndoResponse": {
+      "type": "object",
+      "properties": {
+        "undone": {
+          "const": true
+        }
+      },
+      "required": [
+        "undone"
+      ],
+      "additionalProperties": false
+    },
+    "Error401": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "const": "unauthorised"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Error404": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    },
+    "Error409": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "const": "idempotency_conflict"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Error410": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "const": "undo_expired"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Error422": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    },
+    "ScreenRequest": {
+      "type": "object",
+      "properties": {
+        "texts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      },
+      "required": [
+        "texts"
+      ],
+      "additionalProperties": false
+    },
+    "ScreenResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "contact",
+                "business",
+                "amount"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "matches"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "x-auth": "Authorization: Bearer <assistant_token>; no Origin header allowed under this prefix, wrong Origin refused; no CSRF; body <= 16 KB",
+  "x-errors": {
+    "401": "Error401",
+    "404": "Error404",
+    "409": "Error409",
+    "410": "Error410",
+    "422": "Error422"
+  },
+  "x-endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/assistant/v1/deals",
+      "query": {
+        "stage": "string",
+        "limit": "integer<=50"
+      },
+      "response": "ListDealsResponse",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/assistant/v1/applications",
+      "query": {
+        "status": "string",
+        "limit": "integer<=50"
+      },
+      "response": "ListApplicationsResponse",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/assistant/v1/tasks",
+      "query": {
+        "status": "string (default open)",
+        "due_on_or_before": "date",
+        "limit": "integer<=50"
+      },
+      "response": "ListTasksResponse",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/tasks",
+      "request": "CreateTaskRequest",
+      "response": "CreateTaskResponse",
+      "status": 201,
+      "headers": [
+        "Idempotency-Key"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/tasks/{id}/complete",
+      "request": "CompleteTaskRequest",
+      "response": "CompleteTaskResponse",
+      "status": 200,
+      "headers": [
+        "Idempotency-Key"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/interactions",
+      "request": "CreateInteractionRequest",
+      "response": "CreateInteractionResponse",
+      "status": 201,
+      "headers": [
+        "Idempotency-Key"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/writes/{write_id}/undo",
+      "response": "UndoResponse",
+      "status": 200,
+      "note": "task_create->status 'dropped'; task_complete->'open'; interaction_create->delete"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/screen",
+      "request": "ScreenRequest",
+      "response": "ScreenResponse",
+      "status": 200,
+      "note": "reads only; tells which texts quote CRM data, never the data"
+    }
+  ]
+}

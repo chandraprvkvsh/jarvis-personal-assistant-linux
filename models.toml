@@ -1,0 +1,190 @@
+# Model pins for the voice stack. Read by personal_assistant.voice.models.
+# Fixed revision + allowed files + sha256 per file. A file with sha256 = "" is UNPINNED: `pa models fetch` downloads it,
+# records the observed sha256 under the cache and the doctor warns until the value is copied here.
+# Whisper pins (revisions, model.bin sha256) adapted from jarvis-computer-use-agent linux_voice.py and re-checked against the
+# Hugging Face API. Models are stored in the platformdirs cache, never in git.
+
+[models.whisper-tiny-en]
+purpose = "stt"
+source = "hf"
+repo = "Systran/faster-whisper-tiny.en"
+revision = "0d3d19a32d3338f10357c0889762bd8d64bbdeba"
+files = [
+  { name = "config.json", sha256 = "14b1b421a90349bc551b881461426b561a874049cb9e4c4864f2ca384f6a7cc5", size = 2317 },
+  { name = "model.bin", sha256 = "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a", size = 75537502 },
+  { name = "tokenizer.json", sha256 = "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df", size = 2128466 },
+  { name = "vocabulary.txt", sha256 = "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf", size = 422309 },
+]
+
+[models.whisper-base-en]
+purpose = "stt"
+source = "hf"
+repo = "Systran/faster-whisper-base.en"
+revision = "3d3d5dee26484f91867d81cb899cfcf72b96be6c"
+files = [
+  { name = "config.json", sha256 = "f3bc3821e9fc76a27bae538e11ae5b677dcdd352b4600429ce7951d398569aeb", size = 2227 },
+  { name = "model.bin", sha256 = "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef", size = 145216508 },
+  { name = "tokenizer.json", sha256 = "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df", size = 2128466 },
+  { name = "vocabulary.txt", sha256 = "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf", size = 422309 },
+]
+
+[models.whisper-small-en]
+purpose = "stt"
+source = "hf"
+repo = "Systran/faster-whisper-small.en"
+revision = "d1d751a5f8271d482d14ca55d9e2deeebbae577f"
+files = [
+  { name = "config.json", sha256 = "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae", size = 2657 },
+  { name = "model.bin", sha256 = "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a", size = 483545366 },
+  { name = "tokenizer.json", sha256 = "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df", size = 2128466 },
+  { name = "vocabulary.txt", sha256 = "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf", size = 422309 },
+]
+
+[models.kokoro-int8]
+# v1.0 int8 build (92 MB). Measured on a laptop at 2 threads: RTF 0.6, versus RTF 1.35 for the v1.1 release's
+# 114 MB int8 file of the same name. The v1.0 release publishes no asset digests: the model sha256 was recorded from the first
+# download (size matches the GitHub API) and cannot be cross-checked upstream; the voices file hash equals the digest
+# GitHub publishes for the same file in the v1.1 release.
+purpose = "tts"
+source = "github-release"
+repo = "thewh1teagle/kokoro-onnx"
+revision = "model-files-v1.0"
+files = [
+  { name = "kokoro-v1.0.int8.onnx", sha256 = "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb", size = 92361271 },
+  { name = "voices-v1.0.bin", sha256 = "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d", size = 28214398 },
+]
+
+[models.silero-vad]
+purpose = "vad"
+source = "github-raw"
+repo = "snakers4/silero-vad"
+revision = "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01"  # tag v6.3
+subdir = "src/silero_vad/data"
+files = [
+  { name = "silero_vad.onnx", sha256 = "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31", size = 2204103 },
+]
+
+[models.parakeet-tdt-v2]
+purpose = "stt"
+source = "hf"
+platforms = ["darwin"]
+repo = "mlx-community/parakeet-tdt-0.6b-v2"
+revision = "8ae155301e23d820d82aa60d24817c900e69e487"  # same pin as jarvis-computer-use-agent stt.py
+files = [
+  { name = "config.json", sha256 = "9bd323e60afe2615c983a5d9fc3a2c0470df2a03edf90c0f861bd59509d07264", size = 36176 },
+  { name = "model.safetensors", sha256 = "b958c37a6baa6874a279108755c8f2818e27bf647d72d54800a234a421341dfe", size = 2471559904 },
+]
+
+[models.piper-lessac-medium]
+# Optional voice for the Piper fallback (Piper itself is GPL-3.0 and is used only as an external `piper` program).
+# Measured on a laptop at 2 threads: RTF 0.14, 0.14 s for a short first clause.
+purpose = "tts-extra"
+source = "hf"
+repo = "rhasspy/piper-voices"
+revision = "b955d4c0b44d917ff51af8cd5710545f874ccc54"
+subdir = "en/en_US/lessac/medium"
+files = [
+  { name = "en_US-lessac-medium.onnx", sha256 = "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f", size = 63201294 },
+  { name = "en_US-lessac-medium.onnx.json", sha256 = "efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0", size = 4885 },
+]
+
+[models.kokoro-fp16-gpu]
+# Optional: Kokoro fp16 for the CUDA execution provider (needs `onnxruntime-gpu`, see install.sh --gpu-tts). Measured on the
+# an entry-level GPU with onnxruntime-gpu 1.23.2: RTF 0.20, 0.27 s for a short first clause, +591 MiB VRAM. The v1.0 release publishes no
+# asset digests, so this sha256 was recorded from the first download (size matches the GitHub API). Uses the voices file of
+# kokoro-int8.
+purpose = "tts-extra"
+source = "github-release"
+repo = "thewh1teagle/kokoro-onnx"
+revision = "model-files-v1.0"
+files = [
+  { name = "kokoro-v1.0.fp16-gpu.onnx", sha256 = "c1610a859f3bdea01107e73e50100685af38fff88f5cd8e5c56df109ec880204", size = 177464787 },
+]
+
+[models.whisper-medium-en]
+purpose = "stt-extra"
+source = "hf"
+repo = "Systran/faster-whisper-medium.en"
+revision = "a29b04bd15381511a9af671baec01072039215e3"
+files = [
+  { name = "config.json", sha256 = "4a1848ebabe7938d9797c15a2e8e4ce1d36e6fd4a43d096ae5955257c67c7962", size = 2643 },
+  { name = "model.bin", sha256 = "11b220779aea4c6f3ce9d2549c8a95ea869ed84066864b999531ef53e594fe5b", size = 1527904330 },
+  { name = "tokenizer.json", sha256 = "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df", size = 2128466 },
+  { name = "vocabulary.txt", sha256 = "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf", size = 422309 },
+]
+
+[models.whisper-distil-large-v3]
+purpose = "stt-extra"
+source = "hf"
+repo = "Systran/faster-distil-whisper-large-v3"
+revision = "c3058b475261292e64a0412df1d2681c06260fab"
+files = [
+  { name = "config.json", sha256 = "90c55f775cc4e0bb17293d0bf12f96557a486f20dea886fabd8e6075a3588b21", size = 2690 },
+  { name = "model.bin", sha256 = "b79368e19b6623813609431a6e5ee309a71506701ebc49fd7820e692dec7c5f5", size = 1512927867 },
+  { name = "preprocessor_config.json", sha256 = "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711", size = 340 },
+  { name = "tokenizer.json", sha256 = "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca", size = 2480617 },
+  { name = "vocabulary.json", sha256 = "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1", size = 1068114 },
+]
+
+[models.whisper-large-v3-turbo]
+purpose = "stt-extra"
+source = "hf"
+repo = "deepdml/faster-whisper-large-v3-turbo-ct2"
+revision = "4df90f75321148c3a29a9e2351b7ddf8f5b115a8"
+files = [
+  { name = "config.json", sha256 = "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e", size = 2263 },
+  { name = "model.bin", sha256 = "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da", size = 1617884929 },
+  { name = "preprocessor_config.json", sha256 = "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711", size = 340 },
+  { name = "tokenizer.json", sha256 = "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd", size = 2710337 },
+  { name = "vocabulary.json", sha256 = "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1", size = 1068114 },
+]
+
+[models.whisper-small]
+# Multilingual small (Systran/faster-whisper-small), used ONLY as the Hinglish fallback when the English-only small.en result is
+# doubtful (voice/stt.py FallbackSTT). model.bin sha256 is the Hugging Face LFS digest checked; the three small files
+# are not LFS, so their sha256 was recorded from the first download (git blob ids cross-checked against the HF API).
+purpose = "stt-fallback"
+source = "hf"
+repo = "Systran/faster-whisper-small"
+revision = "536b0662742c02347bc0e980a01041f333bce120"
+files = [
+  { name = "config.json", sha256 = "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828", size = 2370 },
+  { name = "model.bin", sha256 = "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671", size = 483546902 },
+  { name = "tokenizer.json", sha256 = "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab", size = 2203239 },
+  { name = "vocabulary.txt", sha256 = "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913", size = 459861 },
+]
+
+[models.wake-hey-jarvis]
+# Optional acoustic wake engine (`pa voice set wake-engine acoustic`): openWakeWord's pretrained "hey jarvis"
+# model plus its two shared feature models, all ONNX, run on plain onnxruntime (voice/native/oww_onnx.py).
+# LICENCE: CC BY-NC-SA 4.0 (openWakeWord README "License": all included pre-trained models) - personal, non-commercial use
+# only; never bundled in git. The v0.5.1 release publishes no asset digests, so each sha256 below was cross-checked on
+# the RECORD of the PyPI wheel openwakeword-0.5.1-py3-none-any.whl
+# (wheel sha256 015467e49f08b0ef8efa433690ce70566abb72f7c36501a6fa893762b4ddc559 as published by PyPI), which ships the
+# same three files byte for byte.
+purpose = "wake-extra"
+source = "github-release"
+repo = "dscripka/openWakeWord"
+revision = "v0.5.1"
+license = "CC-BY-NC-SA-4.0"
+files = [
+  { name = "melspectrogram.onnx", sha256 = "ba2b0e0f8b7b875369a2c89cb13360ff53bac436f2895cced9f479fa65eb176f", size = 1087958 },
+  { name = "embedding_model.onnx", sha256 = "70d164290c1d095d1d4ee149bc5e00543250a7316b59f31d056cff7bd3075c1f", size = 1326578 },
+  { name = "hey_jarvis_v0.1.onnx", sha256 = "94a13cfe60075b132f6a472e7e462e8123ee70861bc3fb58434a73712ee0d2cb", size = 1271370 },
+]
+
+[models.bge-small-en]
+# Opt-in semantic search (`pa embed --enable --index`, data/embed.py): the ONNX export fastembed uses for
+# BAAI/bge-small-en-v1.5. Pinned on the model's sha256 is the Hugging Face LFS id; the JSON files were
+# downloaded at this revision and hashed.
+purpose = "embed-extra"
+source = "hf"
+repo = "Qdrant/bge-small-en-v1.5-onnx-Q"
+revision = "aa8f8b060edb00e03bfdd08813a2949946c8ba55"
+files = [
+  { name = "config.json", sha256 = "13582bcf2effc85b7bf3d3f5532e686bc1c9ce86bb009d10f0ec33cbe92299dd", size = 706 },
+  { name = "model_optimized.onnx", sha256 = "51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431", size = 66465124 },
+  { name = "special_tokens_map.json", sha256 = "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a", size = 695 },
+  { name = "tokenizer.json", sha256 = "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66", size = 711396 },
+  { name = "tokenizer_config.json", sha256 = "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53", size = 1242 },
+]

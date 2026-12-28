@@ -1,0 +1,76 @@
+# Respellings applied to every spoken sentence (voice/speak/normalise.py).
+# Key: the written form. Value: what the TTS is given. Keys written in capitals match case-sensitively as
+# whole words; all other keys match case-insensitively. Longest key first. The value must not contain
+# its own key (the normaliser is idempotent). `accept` lists extra transcripts that count as a pass in the
+# round-trip test (Kokoro, then faster-whisper); by default the key with spaces and punctuation removed
+# is expected inside the transcript. Add Indian names here and audition them with `pa voice say`.
+
+[entries]
+"business-hub" = "business hub"
+"business_hub" = "business hub"
+"focus-shield" = "focus shield"
+"focus_shield" = "focus shield"
+"IST" = "I S T"
+"PR" = "P R"
+"PRs" = "P Rs"
+"GST" = "G S T"
+"SAFE" = "safe"
+"MFN" = "M F N"
+"AI" = "A I"
+"LLM" = "L L M"
+"API" = "A-P-I"
+"UI" = "U I"
+"URL" = "U R L"
+"CRM" = "C R M"
+"ARR" = "A-R-R"
+"MRR" = "M R R"
+"KYC" = "K Y C"
+"UPI" = "U P I"
+"OTP" = "O T P"
+"Qwen" = "Kwen"
+"CA" = "C-A"
+"EOD" = "end of day"
+"EMI" = "E-M-I"
+"ITR" = "I-T-R"
+"TDS" = "T-D-S"
+"IFSC" = "I-F-S-C"
+"KPI" = "K-P-I"
+"CEO" = "C-E-O"
+"CTO" = "C-T-O"
+"CFO" = "C-F-O"
+
+# Words that Kokoro already says correctly: they are checked by the round-trip test but never changed.
+[plain]
+words = ["Momentum", "Vitalis", "Jarvis"]
+
+[accept]
+"SAFE" = ["safe"]
+"Qwen" = ["kwen", "quen", "qwen", "gwen", "when", "quinn"]
+
+# Respellings of words the number code produces ("two lakh fifty thousand"), applied after numbers are spelled.
+# Measured baseline: Kokoro says "lakh" like "lack" and whisper writes it "lack". Empty: no
+# respelling below has measured better yet.
+[spoken]
+
+# Respelling candidates: the first is the current spelling.
+[candidates]
+lakh = ["lakh", "laakh", "lahk", "lakhs"]
+gym = ["gym", "jim", "jym"]
+
+# Hinglish words in English answers: pronunciation only. They are not round-trip tested (an English-only
+# recogniser cannot write them back); audition them with `pa voice say`. The user's own file
+# ($XDG_CONFIG_HOME/personal-assistant/lexicon.toml, [entries]) adds to or overrides every table above.
+[hinglish]
+"theek hai" = "teek hai"
+"thik hai" = "teek hai"
+"accha" = "uh-chaa"
+"acha" = "uh-chaa"
+"haan" = "hahn"
+"nahi" = "nuh-hee"
+"bas" = "bus"
+"chalo" = "chuh-lo"
+"shukriya" = "shook-ree-ya"
+"dhanyavaad" = "dhun-ya-vaad"
+"kal" = "kul"
+"jaldi" = "jul-dee"
+"ji" = "jee"

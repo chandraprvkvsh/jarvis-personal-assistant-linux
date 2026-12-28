@@ -1,0 +1,28 @@
+data: {"type":"meta","conversationId":"a9deeb92-3ff5-4f12-b79d-c381a269587e","userMessageId":"a31ee1c2-f266-4594-a6f7-0d0d7bcd2f8b","assistantMessageId":"63f2e529-70f1-456a-8efc-35588fc48722","requestId":"02e631fb-6e5f-4c11-9430-f27503aea610"}
+
+data: {"type":"status","stage":"analyzing"}
+
+data: {"type":"analysis","analysis":{"query":"How do I wind down after a long day?","intent":"decision","domains":[],"domainConfidence":0.5,"domainReason":"How do I wind down after a long day?","subqueries":[{"question":"How do I wind down after a long day?","targets":["knowledge"]}],"usePersonalContext":true,"useKnowledge":false,"useWeb":true,"webReason":"How do I wind down after a long day?","timeSensitive":true,"sensitivities":[],"correctionLikely":true}}
+
+data: {"type":"status","stage":"retrieving"}
+
+data: {"type":"status","stage":"reranking"}
+
+data: {"type":"evidence","items":[{"id":"6d7ac5b6-c70b-44f1-a8a7-25acc6a75056","label":"C1","type":"CONVERSATION","source":{"title":"Regular sleep timing and a short wind-down routine are the most consistently sup","conversationId":"24013767-76d0-4bc5-8c93-629e3f07d7de","messageId":"6d7ac5b6-c70b-44f1-a8a7-25acc6a75056","visibility":"USER_PRIVATE","domain":null},"content":"User statement: how do I wind down after a long work day","relevance":0.35,"authority":1,"recency":1,"personalRelevance":1,"confidence":0.9,"scores":{"final":0.6275000000000001}}]}
+
+data: {"type":"status","stage":"generating"}
+
+data: {"type":"status","stage":"researching","detail":"Preparing a general public research question…"}
+
+data: {"type":"warning","code":"web_search_failed","message":"Internet research was unavailable, so I could not verify this question against current sources. This does not mean that no research exists. Try a simpler public topic or retry later."}
+
+data: {"type":"status","stage":"saving"}
+
+data: {"type":"delta","text":"Internet research was unavailable, so I could not verify this question against current sources. This does not mean that no research exists. Try a simpler public topic or retry later."}
+
+data: {"type":"why","why":{"personalContext":[],"memories":[],"conversations":[{"label":"C1","detail":"Regular sleep timing and a short wind-down routine are the most consistently sup"}],"knowledge":[],"userDocuments":[],"web":[],"tools":[],"considerations":["How do I wind down after a long day?","Some retrieval was unavailable: web_search"],"summaryLines":["1 earlier conversation"]}}
+
+data: {"type":"done","message":{"id":"63f2e529-70f1-456a-8efc-35588fc48722","conversationId":"a9deeb92-3ff5-4f12-b79d-c381a269587e","role":"assistant","content":"Internet research was unavailable, so I could not verify this question against current sources. This does not mean that no research exists. Try a simpler public topic or retry later.","status":"complete","createdAt":"2026-12-22T23:28:29.465Z","metadata":{"why":{"web":[],"tools":[],"memories":[],"knowledge":[],"summaryLines":["1 earlier conversation"],"conversations":[{"label":"C1","detail":"Regular sleep timing and a short wind-down routine are the most consistently sup"}],"userDocuments":[],"considerations":["How do I wind down after a long day?","Some retrieval was unavailable: web_search"],"personalContext":[]},"model":"fake-model","analysis":{"intent":"decision","useWeb":true,"domains":[],"useKnowledge":false,"usePersonalContext":true},"degraded":["web_search"],"evidence":[{"id":"6d7ac5b6-c70b-44f1-a8a7-25acc6a75056","type":"CONVERSATION","label":"C1","scores":{"final":0.6275000000000001},"source":{"title":"Regular sleep timing and a short wind-down routine are the most consistently sup","domain":null,"messageId":"6d7ac5b6-c70b-44f1-a8a7-25acc6a75056","visibility":"USER_PRIVATE","conversationId":"24013767-76d0-4bc5-8c93-629e3f07d7de"},"content":"User statement: how do I wind down after a long work day","recency":1,"authority":1,"relevance":0.35,"confidence":0.9,"personalRelevance":1}],"webSources":[],"toolActivity":[],"citationCheck":{"valid":[],"invalid":[],"removedLinks":[]}},"feedback":null}}
+
+data: {"type":"title","title":"Regular sleep timing and a short wind-down routine are the most consistently sup"}
+

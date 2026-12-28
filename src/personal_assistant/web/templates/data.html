@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Data{% endblock %}
+{% block main %}
+<h1>Data sources</h1>
+<p class="muted">Choose what the assistant may read, and separately what it may send to the model. Health and mental-health data stay off until you switch them on.</p>
+{% if error %}<p class="error" role="alert" id="err-path">{{ error }}</p>{% endif %}
+<section aria-labelledby="apps-h">
+  <h2 id="apps-h">Apps</h2>
+  <ul class="stack">
+  {% for a in apps %}
+    <li class="card source{% if a.sensitive %} source-sensitive{% endif %}">
+      <form method="post" action="/data/apps/{{ a.key }}" class="source-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <div class="source-text"><h3>{{ a.label }}</h3><p class="muted">{{ a.about }}</p>
+        {% if a.sensitive %}<p class="note">{{ icon('warn') }}<span>Off by default. {% if a.key == 'vitalis' %}Health data would be sent to the model endpoint when this is on.{% else %}Mental-health conversations are never shared with the model unless you turn this on.{% endif %}</span></p>{% endif %}</div>
+        <div class="switches">
+          <label class="check"><input type="checkbox" name="enabled"{% if a.policy.enabled %} checked{% endif %}> Assistant may read</label>
+          <label class="check"><input type="checkbox" name="share_with_llm"{% if a.policy.share_with_llm %} checked{% endif %}> Share with the model</label>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+<section aria-labelledby="docs-h">
+  <h2 id="docs-h">Documents</h2>
+  {% if sources %}
+  <ul class="stack">
+  {% for s in sources %}{% set st = statuses.get(s.id) %}
+    <li class="card source">
+      <form method="post" action="/data/sources/{{ s.id }}" class="source-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <div class="source-text"><h3 class="mono">{{ s.path }}</h3>
+          <p class="muted small">Files: {{ s.globs }}. {% if st %}{{ st.documents }} documents, {{ st.chunks }} chunks{% if st.skipped %}, {{ st.skipped }} skipped{% endif %}{% if st.errors %}, {{ st.errors }} errors{% endif %}.{% endif %} Last scan: {{ s.last_scan_utc | ago }}.</p></div>
+        <div class="switches">
+          <label class="check"><input type="checkbox" name="enabled"{% if s.enabled %} checked{% endif %}> Enabled</label>
+          <label class="check"><input type="checkbox" name="share_with_llm"{% if s.share_with_llm %} checked{% endif %}> Share with the model</label>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
+      <form method="post" action="/data/sources/{{ s.id }}/scan"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="btn btn-quiet" type="submit">{{ icon('refresh') }}<span>Scan now</span></button></form>
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}<div class="card empty-card"><p>No folders added yet.</p></div>{% endif %}
+  <form class="card row-form" method="post" action="/data/sources">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <div class="field grow"><label for="src-path">Add a folder</label><input id="src-path" name="path" type="text" placeholder="/home/you/Documents/notes" required{% if error_field == 'path' %} aria-invalid="true" aria-describedby="err-path"{% endif %}></div>
+    <div class="field"><label for="src-globs">File types</label><input id="src-globs" name="globs" type="text" placeholder="*.md,*.txt,*.pdf,*.docx"></div>
+    <button class="btn btn-primary" type="submit">{{ icon('plus') }}<span>Add</span></button>
+  </form>
+</section>
+{% endblock %}

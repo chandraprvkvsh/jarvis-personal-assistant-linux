@@ -1,0 +1,14 @@
+{# Icons come from one sprite file (static/icons.svg); the stroke style lives in app.css (.icon). #}
+{% macro icon(name, class='') -%}
+<svg class="icon{% if class %} {{ class }}{% endif %}" aria-hidden="true" focusable="false"><use href="/static/icons.svg#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro status(state, label=None) -%}
+<span class="badge badge-{{ {'ok': 'ok', 'stale': 'warn', 'warn': 'warn', 'unavailable': 'bad', 'fail': 'bad'}.get(state, 'quiet') }}">
+{{- icon({'ok': 'ok', 'stale': 'warn', 'warn': 'warn', 'unavailable': 'bad', 'fail': 'bad'}.get(state, 'warn')) -}}
+<span>{{ label or state }}</span></span>
+{%- endmacro %}
+
+{% macro empty(icon_name, title, text) -%}
+<div class="empty-state">{{ icon(icon_name, 'icon-xl') }}<h2>{{ title }}</h2><p class="muted">{{ text }}</p></div>
+{%- endmacro %}

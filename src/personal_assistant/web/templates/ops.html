@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/tracker.css">{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div><h1>Tracker</h1><p class="lede">Your day, pace and pipeline in one place. Each panel says whether its data is current.</p></div>
+  <div class="actions-row">
+    <div class="segmented" role="group" aria-label="Density"><button type="button" id="dens-comfortable" aria-pressed="false">Comfortable</button><button type="button" id="dens-compact" aria-pressed="false">Compact</button></div>
+    <button class="btn" type="button" id="customize" aria-pressed="false">{{ icon('layout') }}<span>Customize</span></button>
+    <button class="btn" type="button" id="refresh-all">{{ icon('refresh') }}<span>Refresh now</span></button>
+  </div>
+</div>
+
+<section class="card quick" aria-label="Quick actions">
+  <form class="qa" id="qa-task" autocomplete="off"><label for="qa-task-in">Add a task</label><div class="qa-row"><input id="qa-task-in" type="text" maxlength="200" placeholder="Send the deck for tomorrow" required><button class="btn btn-primary btn-sm" type="submit">{{ icon('plus') }}<span>Add</span></button></div></form>
+  <form class="qa" id="qa-log" autocomplete="off"><label for="qa-log-min">Log minutes</label><div class="qa-row"><input id="qa-log-min" type="number" min="1" max="999" inputmode="numeric" placeholder="20" required aria-label="Minutes"><input id="qa-log-what" type="text" maxlength="40" placeholder="youtube or gym" required aria-label="What"><button class="btn btn-primary btn-sm" type="submit">{{ icon('clock') }}<span>Log</span></button></div></form>
+  <form class="qa" id="qa-note" autocomplete="off"><label for="qa-note-in">Keep a note</label><div class="qa-row"><input id="qa-note-in" type="text" maxlength="500" placeholder="Prefers async updates" required><button class="btn btn-primary btn-sm" type="submit">{{ icon('memory') }}<span>Save</span></button></div></form>
+</section>
+
+<div id="customize-bar" class="card customize-bar" hidden>
+  <p class="grow"><strong>Customize.</strong> Move panels with the arrow buttons, hide the ones you do not need. Your layout is kept in this browser.</p>
+  <div id="hidden-list" class="actions-row"></div>
+  <button class="btn btn-sm" type="button" id="layout-reset">Reset layout</button>
+</div>
+
+<div class="dash" id="panels" aria-label="Tracker panels">
+  <article class="card panel" data-panel="w-today" data-span="2" aria-labelledby="w-today-h"><div class="panel-inner"><header class="card-head"><h2 id="w-today-h">Today</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Today" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="today" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+  <article class="card panel" data-panel="w-fellowship" aria-labelledby="w-fellowship-h"><div class="panel-inner"><header class="card-head"><h2 id="w-fellowship-h">Countdown</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Countdown" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="fellowship" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+  <article class="card panel" data-panel="w-pace" aria-labelledby="w-pace-h"><div class="panel-inner"><header class="card-head"><h2 id="w-pace-h">Weekly pace</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Weekly pace" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="pace" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+  <article class="card panel" data-panel="w-funnel" aria-labelledby="w-funnel-h"><div class="panel-inner"><header class="card-head"><h2 id="w-funnel-h">Pipeline funnel</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Pipeline funnel" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="funnel" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+  <article class="card panel" data-panel="w-distraction" aria-labelledby="w-distraction-h"><div class="panel-inner"><header class="card-head"><h2 id="w-distraction-h">Distraction, 14 days</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Distraction" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="distraction" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+  <article class="card panel" data-panel="w-goals" data-span="2" aria-labelledby="w-goals-h"><div class="panel-inner"><header class="card-head"><h2 id="w-goals-h">Goals</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Goals" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="goals" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+  <article class="card panel" data-panel="w-habits" data-span="2" aria-labelledby="w-habits-h"><div class="panel-inner"><header class="card-head"><h2 id="w-habits-h">Streaks, last 28 days</h2><span class="card-head-r"><button class="btn btn-quiet btn-icon btn-sm" type="button" data-refresh-widgets aria-label="Refresh Streaks" title="Refresh">{{ icon('refresh') }}</button></span></header><div class="panel-body" data-widget="habits" aria-busy="true"><div class="skel-wrap" aria-hidden="true"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></div></article>
+{% for card in cards %}
+  <article class="card panel" id="card-{{ card.id }}" data-panel="c-{{ card.id }}" data-card-url="/ops/cards/{{ card.id }}" aria-labelledby="card-{{ card.id }}-h" data-state="{{ card.state }}"><div class="panel-inner">{% include "_card.html" %}</div></article>
+{% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/ops.js"></script>{% endblock %}

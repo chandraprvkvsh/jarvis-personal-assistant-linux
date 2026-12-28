@@ -1,0 +1,13 @@
+# Spellings of a wake word that the speech recogniser really writes for it, and that may stand in for it.
+# One line per wanted word: "word: variant variant ...", lowercase; '#' starts a comment.
+# Used by voice/native/wake.py (words_match). A word listed here is matched by its exact spelling or by one of these
+# variants ONLY: no other spelling inside the edit-distance tolerance wakes ("hey jarvik", "hey garvis", "they jarvis").
+# A variant must itself be inside the old tolerance (one edit for these words); a wider one has no effect, so this
+# list can only ever narrow what wakes. A word with no line here keeps the edit-distance rule and the deny list
+# (a phrase the user made up, such as "hey petra").
+# Sources: the repo's voice tests ("hey jarvas", "hey jarves", "hey javis", "hay ..."), Whisper's spellings
+# of the name in the synthetic voice runs, and Indian-English / Hinglish spellings (v/w, v/b, j/z, long a).
+
+hey: hay hei heyy heey heya hej ey
+
+jarvis: jarvas jarves jarvus jarvys javis jarviss jarvish jarvise jarviz jarwis jarbis zarvis jaarvis jarviis jarvies jahrvis jharvis djarvis

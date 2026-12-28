@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Briefing{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/pages.css">{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div><h1>Briefing</h1><p class="lede" id="brief-meta">Loading</p></div>
+  <div class="actions-row"><button class="btn btn-primary" type="button" id="generate">{{ icon('sparkle') }}<span>Generate now</span></button><button class="btn" type="button" id="print">{{ icon('printer') }}<span>Print</span></button></div>
+</div>
+<div id="brief" aria-live="polite"></div>
+<form class="card no-print" id="brief-settings" hidden aria-labelledby="bs-h">
+  <h2 id="bs-h">Schedule</h2>
+  <div class="row-form"><label class="check"><input type="checkbox" id="bs-enabled"> Generate every day</label><div class="field"><label for="bs-time">Time</label><input id="bs-time" type="time" required></div><label class="check"><input type="checkbox" id="bs-notify"> Send one desktop notification</label><button class="btn btn-primary" type="submit">Save</button></div>
+  <p class="muted small">Notifications respect quiet hours (22:00 to 07:00). Health data is never included.</p>
+</form>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/briefing.js"></script>{% endblock %}

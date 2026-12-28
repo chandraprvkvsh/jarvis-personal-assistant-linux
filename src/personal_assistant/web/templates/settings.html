@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon, status %}
+{% block title %}Settings{% endblock %}
+{% block main %}
+<h1>Settings</h1>
+{% if error %}<p class="error" role="alert" id="err-{{ error_field }}">{{ error }}</p>{% endif %}
+{% set f = form or {} %}
+
+<section class="card" aria-labelledby="model-h">
+  <h2 id="model-h">Model</h2>
+  {% if not model.reported %}
+    <p class="muted">The model endpoint is not reported to this page yet. Run <code>pa doctor --llm</code> for details.</p>
+  {% else %}
+    <p>{{ status('ok' if model.ok else 'fail' if model.ok == false else 'warn', 'reachable' if model.ok else 'not reachable' if model.ok == false else 'not checked') }}
+      <span class="mono">{{ model.model }}</span> at <span class="mono">{{ model.host }}</span>{% if model.last_delay_s is not none %}, last reply took {{ model.last_delay_s }} s{% endif %}.</p>
+    {% if model.remote %}
+    <p class="banner banner-warn" role="note">{{ icon('warn') }}<span><strong>Remote endpoint.</strong> Your prompts, and any data you share with the model, leave this computer and go to <span class="mono">{{ model.host }}</span>. Check the Data page before using health or private notes.</span></p>
+    {% else %}<p class="muted">This endpoint is on this computer: prompts stay here.</p>{% endif %}
+  {% endif %}
+</section>
+
+<form class="card" method="post" action="/settings/appearance" id="appearance-form" aria-labelledby="look-h">
+  <h2 id="look-h">Appearance</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <fieldset class="field"><legend>Theme</legend>
+    <div class="choices">{% for key, label in themes %}<label class="chip"><input type="radio" name="theme" value="{{ key }}"{% if (f.get('theme') or appearance.theme) == key %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+  </fieldset>
+  <fieldset class="field"><legend>Accent colour</legend>
+    <div class="choices">
+    {% for key, (label, light, dark) in accents.items() %}
+      <label class="chip swatch swatch-{{ key }}"><input type="radio" name="accent" value="{{ key }}"{% if (f.get('accent') or accent_choice) == key %} checked{% endif %}><span><i class="dot" aria-hidden="true"></i>{{ label }}</span></label>
+    {% endfor %}
+      <label class="chip"><input type="radio" name="accent" value="custom" id="accent-custom"{% if (f.get('accent') or accent_choice) == 'custom' %} checked{% endif %}><span>Custom</span></label>
+    </div>
+    <div class="field inline-field" id="custom-field">
+      <label for="custom_accent">Custom colour (#rrggbb)</label>
+      <input id="custom_accent" name="custom_accent" type="text" inputmode="text" maxlength="7" pattern="#?[0-9a-fA-F]{6}" value="{{ f.get('custom_accent') or (appearance.accent if accent_choice == 'custom' else '') }}"{% if error_field == 'custom_accent' %} aria-invalid="true" aria-describedby="err-custom_accent"{% endif %}>
+      <p class="muted small">It is checked against the page colour so buttons stay visible.</p>
+    </div>
+  </fieldset>
+  <div class="two-col">
+    <div class="field"><label for="density">Dashboard density</label>
+      <select id="density" name="density">{% for key, label in densities %}<option value="{{ key }}"{% if (f.get('density') or appearance.density) == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="text_size">Text size</label>
+      <select id="text_size" name="text_size">{% for key, label in sizes %}<option value="{{ key }}"{% if (f.get('text_size') or appearance.text_size) == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  </div>
+  <label class="check"><input type="checkbox" name="reduced_motion"{% if appearance.reduced_motion %} checked{% endif %}> Reduce motion</label>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save appearance</button></div>
+</form>
+
+<form class="card" method="post" action="/settings/voice" aria-labelledby="voice-h">
+  <h2 id="voice-h">Voice</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <div class="two-col">
+    <div class="field"><label for="mode">Mode</label>
+      <select id="mode" name="mode"><option value="ptt"{% if s.voice.mode == 'ptt' %} selected{% endif %}>Push to talk (recommended)</option><option value="handsfree"{% if s.voice.mode == 'handsfree' %} selected{% endif %}>Hands-free</option></select></div>
+    <div class="field"><label for="voice">Voice</label><input id="voice" name="voice" type="text" maxlength="40" value="{{ s.voice.voice }}"{% if error_field == 'voice' %} aria-invalid="true" aria-describedby="err-voice"{% endif %}></div>
+    <div class="field"><label for="speed">Speed (0.5 to 2)</label><input id="speed" name="speed" type="number" min="0.5" max="2" step="0.1" value="{{ s.voice.speed }}"{% if error_field == 'speed' %} aria-invalid="true" aria-describedby="err-speed"{% endif %}></div>
+  </div>
+  <div class="field"><label for="wake_phrase">Wake phrase (hands-free only)</label>
+    <input id="wake_phrase" name="wake_phrase" type="text" maxlength="40" placeholder="hey jarvis" value="{{ f.get('wake_phrase') if f.get('wake_phrase') is not none else (s.voice.wake_phrase or '') }}"{% if error_field == 'wake_phrase' %} aria-invalid="true" aria-describedby="err-wake_phrase"{% endif %}>
+    <p class="muted small">Two to four words. The default is <strong>hey jarvis</strong>. If another voice tool that listens for "jarvis" or "linux" is installed here, <code>pa doctor --coexist</code> warns and suggests <strong>hey petra</strong> instead. Leave it empty and hands-free mode has nothing to wake on; push to talk never needs it. Changes apply the next time the voice session starts. Same thing from a terminal: <code>pa wake</code>.</p></div>
+  <label class="check"><input type="checkbox" name="barge_in"{% if s.voice.barge_in %} checked{% endif %}> Let me interrupt while it speaks (hands-free)</label>
+  <p class="muted small">Speech engines and benchmark results are shown by <code>pa voice-test --bench</code> and on the Doctor page.</p>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save voice</button></div>
+</form>
+
+<form class="card" method="post" action="/settings/about" aria-labelledby="about-h">
+  <h2 id="about-h">About you</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <p class="muted">Used to phrase answers ("start at 9:00 tomorrow"). Shared with the model only when the General category is allowed. You can also say "call me ..." or "my work day starts at 9".</p>
+  <div class="two-col">
+    <div class="field"><label for="about_name">What should I call you?</label><input id="about_name" name="name" type="text" maxlength="40" value="{{ s.about.name }}"{% if error_field == 'about' %} aria-invalid="true" aria-describedby="err-about"{% endif %}></div>
+    <div class="field"><label for="about_timezone">Time zone (for example Europe/Paris)</label><input id="about_timezone" name="timezone" type="text" maxlength="64" value="{{ s.about.timezone }}"></div>
+    <div class="field"><label for="about_wake">Usual wake time</label><input id="about_wake" name="wake_time" type="time" value="{{ s.about.wake_time }}"></div>
+    <div class="field"><label for="about_start">Work day starts</label><input id="about_start" name="work_start" type="time" value="{{ s.about.work_start }}"></div>
+    <div class="field"><label for="about_end">Work day ends</label><input id="about_end" name="work_end" type="time" value="{{ s.about.work_end }}"></div>
+    <div class="field"><label for="about_units">Units</label>
+      <select id="about_units" name="units"><option value=""{% if not s.about.units %} selected{% endif %}>Not set</option><option value="metric"{% if s.about.units == 'metric' %} selected{% endif %}>Metric</option><option value="imperial"{% if s.about.units == 'imperial' %} selected{% endif %}>Imperial</option></select></div>
+  </div>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save about you</button></div>
+</form>
+
+{% if ann %}
+<form class="card" method="post" action="/settings/announcer" id="announcer-form" aria-labelledby="ann-h">
+  <h2 id="ann-h">Announcer</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <p class="muted">Speaks reminders and nudges out loud. The kill switch below stops it along with everything else.</p>
+  <label class="check"><input type="checkbox" name="enabled"{% if ann.s.enabled %} checked{% endif %}> Announcer on</label>
+  <label class="check"><input type="checkbox" name="privacy_mode"{% if ann.s.privacy_mode %} checked{% endif %}> Privacy mode (guests present): speak generic lines with no names</label>
+  <div class="two-col">
+    <div class="field"><label for="quiet_start">Quiet hours start</label><input id="quiet_start" name="quiet_start" type="time" value="{{ f.get('quiet_start') or ann.quiet_start }}"></div>
+    <div class="field"><label for="quiet_end">Quiet hours end</label><input id="quiet_end" name="quiet_end" type="time" value="{{ f.get('quiet_end') or ann.quiet_end }}"></div>
+  </div>
+  <p class="muted small">In quiet hours you get a silent notification and one digest in the morning.</p>
+  <div class="two-col">
+    <div class="field"><label for="min_gap_s">Minimum gap (seconds)</label><input id="min_gap_s" name="min_gap_s" type="number" min="0" max="86400" value="{{ ann.s.budget.min_gap_s }}"></div>
+    <div class="field"><label for="per_hour">Most per hour</label><input id="per_hour" name="per_hour" type="number" min="0" max="100" value="{{ ann.s.budget.per_hour }}"></div>
+    <div class="field"><label for="per_day">Most per day</label><input id="per_day" name="per_day" type="number" min="0" max="500" value="{{ ann.s.budget.per_day }}"></div>
+    <div class="field"><label for="suggestions_per_day">Suggestions per day</label><input id="suggestions_per_day" name="suggestions_per_day" type="number" min="0" max="10" value="{{ ann.s.suggestions_per_day }}"></div>
+  </div>
+  <div class="field"><label for="meeting_ignore_apps">Ignore these apps when checking for a meeting (one per line)</label>
+    <textarea id="meeting_ignore_apps" name="meeting_ignore_apps" rows="3" maxlength="2000">{{ f.get('meeting_ignore_apps') if f.get('meeting_ignore_apps') is not none else ann.ignored }}</textarea>
+    <p class="muted small">An app that holds the microphone makes the assistant think you are in a meeting and stay silent. Vocalinux does this all the time: tick the box below to add it (<span class="mono">{{ ann.vocalinux }}</span>).</p>
+    <label class="check"><input type="checkbox" name="add_vocalinux"> Add Vocalinux to the list{% if ann.vocalinux in ann.s.meeting_ignore_apps %} (already there){% endif %}</label></div>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save announcer</button></div>
+</form>
+<section class="card" id="learned" aria-labelledby="learned-h">
+  <h2 id="learned-h">What the announcer has learned</h2>
+  <p class="muted small">Each kind of announcement has a daily limit of {{ ann.s.budget.kind_per_day }}. Saying "not now" or "not today", or ignoring a suggestion, lowers that kind's limit by one (never below 1). Saying "done", "more" or "yes" raises it back, one step for every two. Reminders and deadlines are never limited this way, and health topics are never spoken.</p>
+  {% if ann.learned %}
+  <table class="table">
+    <thead><tr><th scope="col">Kind</th><th scope="col">Limit today</th><th scope="col">Said no</th><th scope="col">Engaged</th><th scope="col">Last answer</th><th scope="col"></th></tr></thead>
+    <tbody>
+    {% for r in ann.learned %}
+      <tr>
+        <th scope="row">{{ r.label }}</th>
+        <td>{{ r.cap }} of {{ r.base }}</td>
+        <td>{{ r.negative }}</td>
+        <td>{{ r.positive }}</td>
+        <td>{{ r.last_why }}</td>
+        <td><form method="post" action="/settings/announcer/learned/reset"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ r.kind }}"><button class="btn" type="submit">Reset</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="/settings/announcer/learned/reset" class="actions-row"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="btn" type="submit">Reset everything learned</button></form>
+  {% else %}
+  <p>Nothing learned yet. Every kind uses the full limit.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<form class="card" method="post" action="/settings/privacy" aria-labelledby="priv-h">
+  <h2 id="priv-h">Privacy and dates</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <label class="check"><input type="checkbox" name="web_search_enabled"{% if s.web_search_enabled %} checked{% endif %}> Allow web search (queries leave this computer)</label>
+  <div class="two-col">
+    <div class="field"><label for="countdown_label">Countdown label</label><input id="countdown_label" name="countdown_label" type="text" maxlength="60" value="{{ s.countdowns[0].label if s.countdowns else '' }}"></div>
+    <div class="field"><label for="countdown_date">Countdown date</label><input id="countdown_date" name="countdown_date" type="date" value="{{ s.countdowns[0].date if s.countdowns else '' }}"{% if error_field == 'countdown_date' %} aria-invalid="true" aria-describedby="err-countdown_date"{% endif %}></div>
+  </div>
+  <p class="muted small">Used for the countdown card on the Ops board when business-hub has no matching application deadline. Days are counted in your time zone.</p>
+  <div class="actions-row"><button class="btn btn-primary" type="submit">Save</button></div>
+</form>
+
+<section class="card" id="voice-approvals" aria-labelledby="va-h">
+  <h2 id="va-h">Voice approvals</h2>
+  <p class="muted">Lets you approve some actions by speaking, in the desktop voice client only. A browser tab never approves by voice. You can always approve with a click.</p>
+  <p id="va-status" class="muted small" role="status">Loading</p>
+  <div id="va-body" hidden>
+    <label class="check"><input type="checkbox" id="va-enabled"> Allow voice approvals</label>
+    <label class="check"><input type="checkbox" id="va-code"> Show the spoken code on screen while an approval is waiting</label>
+    <fieldset class="field"><legend>Mode</legend>
+      <div class="choices" role="radiogroup" aria-label="Voice approval mode">
+        <label class="chip"><input type="radio" name="va-mode" value="standard"><span>Standard (recommended)</span></label>
+        <label class="chip"><input type="radio" name="va-mode" value="convenience"><span>Convenience</span></label>
+        <label class="chip"><input type="radio" name="va-mode" value="yes"><span>Say yes</span></label>
+      </div>
+    </fieldset>
+    <div id="va-warning" class="banner banner-warn" role="alert" hidden>{{ icon('warn') }}<div class="grow"><strong>Warning: convenience mode lowers protection.</strong><p id="va-risk"></p><div class="actions-row"><button class="btn btn-danger" type="button" id="va-confirm">I understand, switch to convenience</button><button class="btn" type="button" id="va-cancel">Keep standard</button></div></div></div>
+  </div>
+  <p class="muted small">Say yes: a spoken "yes" approves the newest card you asked for, also deleting several tasks. What cannot be undone is asked twice. Anyone in the room can answer in those 20 seconds.</p>
+  <h3>What a spoken answer can approve</h3>
+  <dl class="kv">
+    <dt>Say "yes"</dt><dd>{{ voice_classes.say_yes | join(', ') }}</dd>
+    <dt>"Confirm" plus a two-word code</dt><dd>{{ voice_classes.code | join(', ') }}</dd>
+    <dt>Physical only</dt><dd>Everything else, always including health, mental-health and desktop control ({{ voice_classes.physical | join(', ') }}). Physical means a click here, a notification button, or <code>pa approve</code>.</dd>
+  </dl>
+</section>
+
+<section class="card kill{% if s.kill_switch %} kill-on{% endif %}" id="kill" aria-labelledby="kill-h">
+  <h2 id="kill-h">Kill switch</h2>
+  <p>{% if s.kill_switch %}The assistant is <strong>stopped</strong>: it will not call tools or act until you turn this off.{% else %}Stops the assistant from calling any tool or acting. Chat still shows what it was doing.{% endif %}</p>
+  <form method="post" action="/settings/kill" class="actions-row">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <input type="hidden" name="state" value="{{ 'off' if s.kill_switch else 'on' }}">
+    <button class="btn {{ 'btn-primary' if s.kill_switch else 'btn-danger' }}" type="submit">{{ icon('power') }}<span>{{ 'Turn kill switch off' if s.kill_switch else 'Turn kill switch on' }}</span></button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/settings.js"></script>{% endblock %}

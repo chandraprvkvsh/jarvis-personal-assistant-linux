@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-assistant.invalid/schemas/focus_shield_assistant_v1.json",
+  "title": "focus-shield /api/assistant/v1",
+  "description": "Each $defs entry is a request or response body; x-endpoints maps routes to them.",
+  "$defs": {
+    "Category": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "daily_limit_min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "today_min": {
+          "type": "integer"
+        },
+        "over": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "daily_limit_min",
+        "today_min",
+        "over"
+      ],
+      "additionalProperties": false
+    },
+    "InboxItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "open_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_utc": {
+          "type": "integer"
+        },
+        "read": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "body",
+        "open_path",
+        "created_utc",
+        "read"
+      ],
+      "additionalProperties": false
+    },
+    "ListCategoriesResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Category"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "categories"
+      ],
+      "additionalProperties": false
+    },
+    "ListInboxResponse": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InboxItem"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "CreateDistractionLogRequest": {
+      "type": "object",
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "minutes"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "category_id"
+          ]
+        },
+        {
+          "required": [
+            "category_name"
+          ]
+        }
+      ]
+    },
+    "CreateDistractionLogResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "write_id": {
+          "type": "integer"
+        },
+        "today_min": {
+          "type": "integer"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "undo_until_utc": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "write_id",
+        "today_min",
+        "over",
+        "undo_until_utc"
+      ],
+      "additionalProperties": false
+    },
+    "CreateLifeLogRequest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "gym",
+            "relationship_time"
+          ]
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "CreateLifeLogResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "write_id": {
+          "type": "integer"
+        },
+        "undo_until_utc": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "write_id",
+        "undo_until_utc"
+      ],
+      "additionalProperties": false
+    },
+    "UndoResponse": {
+      "type": "object",
+      "properties": {
+        "undone": {
+          "const": true
+        }
+      },
+      "required": [
+        "undone"
+      ],
+      "additionalProperties": false
+    },
+    "Error401": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "const": "unauthorised"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Error404": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    },
+    "Error409": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "const": "idempotency_conflict"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Error410": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "const": "undo_expired"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Error422": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "x-auth": "Authorization: Bearer <assistant_token>; no Origin header allowed under this prefix, wrong Origin refused; no CSRF; body <= 16 KB",
+  "x-errors": {
+    "401": "Error401",
+    "404": "Error404",
+    "409": "Error409",
+    "410": "Error410",
+    "422": "Error422"
+  },
+  "x-endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/assistant/v1/categories",
+      "response": "ListCategoriesResponse",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/assistant/v1/inbox",
+      "query": {
+        "unread_only": "boolean (default true)",
+        "limit": "integer<=20"
+      },
+      "response": "ListInboxResponse",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/distraction-logs",
+      "request": "CreateDistractionLogRequest",
+      "response": "CreateDistractionLogResponse",
+      "status": 201,
+      "headers": [
+        "Idempotency-Key"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/life-logs",
+      "request": "CreateLifeLogRequest",
+      "response": "CreateLifeLogResponse",
+      "status": 201,
+      "headers": [
+        "Idempotency-Key"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/assistant/v1/writes/{write_id}/undo",
+      "response": "UndoResponse",
+      "status": 200,
+      "note": "uses limits.delete_log / DELETE life_logs row"
+    }
+  ]
+}
