@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from datetime import datetime
 
 import httpx
 import pytest
@@ -15,6 +16,7 @@ from personal_assistant.adapters.web_search import WebAnswer, WebResult
 from personal_assistant.agent import websearch as ws
 from personal_assistant.agent import websearch_plan as wsplan
 from personal_assistant.agent import websearch_read as wsread
+from personal_assistant.config import user_tz
 from personal_assistant.memory.store import SettingsStore
 from personal_assistant.security import safe_fetch as sf
 from personal_assistant.security.safe_fetch import FetchRefused
@@ -157,7 +159,8 @@ LONG = "A long snippet that already says enough about the question to answer it 
 
 
 async def test_latest_question_is_planned_and_all_queries_are_searched(tmp_path):
-    plan = '{"queries": ["RBI repo rate December 2026", "RBI repo rate India current"]}'
+    year = datetime.now(user_tz()).year  # a planned query may add this year's number and no other
+    plan = json.dumps({"queries": [f"RBI repo rate December {year}", "RBI repo rate India current"]})
     model = Model(plan, "The repo rate is 6.00 per cent [1].")
     one = {
         "results": [
@@ -170,7 +173,7 @@ async def test_latest_question_is_planned_and_all_queries_are_searched(tmp_path)
     asked = "the current RBI repo rate and what it means for home loans"
     out = reply(await turn(rt, f"search the web for {asked}"))
     assert sorted(searx.queries) == sorted(
-        [asked, "RBI repo rate December 2026", "RBI repo rate India current"]
+        [asked, f"RBI repo rate December {year}", "RBI repo rate India current"]
     )
     first = model.requests[0]
     assert not first.get("tools") and first["messages"][0]["content"] == wsplan.PLAN_PROMPT

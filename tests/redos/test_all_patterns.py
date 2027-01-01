@@ -40,7 +40,10 @@ CORE_SRC = REPO_ROOT / "libs" / "core" / "src"
 # without an issue line, and remove an entry in the same change that fixes the pattern.
 # redos-10: credentials._VALUE and _PLAIN_VALUE have bounded repeats, are only used with .match(), and only on text of at
 # most 300 characters (_answer_span returns early above that). The 50k probes cannot happen there.
-ALLOWED: dict[str, str] = {credentials._VALUE.pattern: "redos-10", credentials._PLAIN_VALUE.pattern: "redos-10"}
+ALLOWED: dict[str, str] = {
+    credentials._VALUE.pattern: "redos-10",
+    credentials._PLAIN_VALUE.pattern: "redos-10",
+}
 IMPORT_SKIP: dict[str, str] = {}  # "module" -> reason it cannot be imported in the test environment
 WORKERS = 4
 BATCH = 6

@@ -16,7 +16,9 @@ from personal_assistant.agent.services import build_runtime
 from personal_assistant.config import LLMConfig, user_tz
 from personal_assistant.contracts.fakes import FakeIngestService, FakeOpsService
 from personal_assistant.security import advice_setup
+from personal_assistant.tools import access
 from personal_assistant.tools.base import ToolEnv
+from personal_assistant.voice.speak import normalise
 
 from .conftest import LAN_URL, text_chunks
 
@@ -155,6 +157,19 @@ class Model:
 
     def prompt_text(self, i: int = -1) -> str:
         return json.dumps(self.requests[i]["messages"])
+
+
+def freeze_clock(monkeypatch, now=NOW):
+    """The real clock decides "already passed" and whether a read-back says the year; tests with fixed dates need both
+    at their own date, or they start failing once that date (or its year) is over."""
+
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now.astimezone(tz) if tz else now.replace(tzinfo=None)
+
+    monkeypatch.setattr(normalise, "datetime", Frozen)
+    monkeypatch.setattr(access, "_now", lambda: now)
 
 
 def make_adv_rt(

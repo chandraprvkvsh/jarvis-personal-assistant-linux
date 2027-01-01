@@ -16,7 +16,7 @@ from personal_assistant.tools import access
 from personal_assistant.tools.base import ToolEnv
 from personal_assistant.tools.definitions import build_registry
 
-from .advice_helpers import FG, Mom, kinds, make_adv_rt, reply, say
+from .advice_helpers import FG, Mom, freeze_clock, kinds, make_adv_rt, reply, say
 
 pytestmark = pytest.mark.anyio
 
@@ -61,7 +61,8 @@ def test_the_reminder_exception_never_reaches_health_mental_health_or_desktop_to
             assert voice_class(std, origin=origin, router_matched=routed) == VoiceClass.PHYSICAL, origin
 
 
-async def test_a_spoken_reminder_gets_a_voice_challenge_with_the_read_back(tmp_path):
+async def test_a_spoken_reminder_gets_a_voice_challenge_with_the_read_back(tmp_path, monkeypatch):
+    freeze_clock(monkeypatch)
     rt, m = make_adv_rt(tmp_path, "x")
     evs = await say(rt, "remind me to call Mum tomorrow at 6 pm", source="voice")
     pend = await rt.services.approvals.pending()
@@ -121,6 +122,7 @@ class _Clock:
 async def test_hinglish_spoken_reminder_is_approved_by_a_spoken_yes(tmp_path, monkeypatch):
     mom = Mom()
     rt, m = make_adv_rt(tmp_path, "x", env=ToolEnv(momentum=mom))
+    freeze_clock(monkeypatch)
     # frozen clock: "shaam 6 baje" is still ahead at 09:00 (after 18:00 the router asks which day)
     frozen = datetime(2026, 12, 22, 9, 0, tzinfo=user_tz())
     rt.assistant.clock = lambda: frozen

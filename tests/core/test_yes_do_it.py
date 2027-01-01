@@ -4,9 +4,13 @@ cannot be undone."""
 
 from __future__ import annotations
 
+from datetime import datetime
+
 import pytest
 
 from personal_assistant.agent.policy import DO_IT_TOOLS, takes_do_it
+from personal_assistant.config import user_tz
+from personal_assistant.tools import access
 from personal_assistant.tools.definitions import build_registry
 from personal_assistant.voice.speak import readback as rb
 
@@ -44,7 +48,9 @@ def yes_card(h, rec):
 
 
 @pytest.mark.parametrize("said", ["Yes, do it.", "yes do it", "Jarvis, yes, do it.", "Yes, do it, Jarvis."])
-async def test_yes_do_it_approves_a_reminder(tmp_path, said):
+async def test_yes_do_it_approves_a_reminder(tmp_path, monkeypatch, said):
+    # the reminder's fixed date must still be ahead for the tool's "already passed" check
+    monkeypatch.setattr(access, "_now", lambda: datetime(2026, 12, 22, 9, 0, tzinfo=user_tz()))
     h = yes_mode(tmp_path)
     rec = reminder(h)
     yes_card(h, rec)
