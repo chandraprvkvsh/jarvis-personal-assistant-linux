@@ -27,6 +27,8 @@ from typing import Any
 
 import pytest
 
+from personal_assistant.security import credentials
+
 HERE = Path(__file__).resolve().parent
 FUZZ = HERE / "redos_fuzz.py"
 ASSISTANT_SRC = HERE.parents[1] / "src"
@@ -36,7 +38,9 @@ CORE_SRC = REPO_ROOT / "libs" / "core" / "src"
 
 # exact pattern source -> issue id (see the docstring). Only for files outside the regex-policy change; never grow it
 # without an issue line, and remove an entry in the same change that fixes the pattern.
-ALLOWED: dict[str, str] = {}
+# redos-10: credentials._VALUE and _PLAIN_VALUE have bounded repeats, are only used with .match(), and only on text of at
+# most 300 characters (_answer_span returns early above that). The 50k probes cannot happen there.
+ALLOWED: dict[str, str] = {credentials._VALUE.pattern: "redos-10", credentials._PLAIN_VALUE.pattern: "redos-10"}
 IMPORT_SKIP: dict[str, str] = {}  # "module" -> reason it cannot be imported in the test environment
 WORKERS = 4
 BATCH = 6

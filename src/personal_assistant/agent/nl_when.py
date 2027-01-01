@@ -277,7 +277,7 @@ _DAYPART = re.compile(
     _I,
 )
 _CLOCK_NEXT = re.compile(
-    r"\s{0,9},?\s{0,9}(?:(?:at|by|@|around|before)\s{1,9})?(?:\d|half past|quarter (?:past|to))", _I
+    r"(?:\s{0,9},\s{0,9}|\s{0,18})(?:(?:at|by|@|around|before)\s{1,9})?(?:\d|half past|quarter (?:past|to))", _I
 )
 _CLOCK_LAST = re.compile(r"(?:^|\s)\d{1,2}(?::\d{2})?\s*$")
 _ABOUT_PART = re.compile(r"\b(?:from|since|of)\s*$", _I)

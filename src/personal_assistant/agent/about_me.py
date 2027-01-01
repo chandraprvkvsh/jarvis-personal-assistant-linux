@@ -109,7 +109,7 @@ def _plain(line: str) -> str:
 
 def _label(text: str) -> str:
     text = re.sub(r"^\d{1,3}[.)]\s*", "", _plain(text))
-    text = re.sub(r"\s*\([^()]*\)\s*$", "", text)
+    text = re.sub(r"(?<!\s)\s*\([^()]*\)\s*$", "", text)  # lookbehind: one try per run of spaces
     return text.strip(" :?-\u2013\u2014")[:120]
 
 
